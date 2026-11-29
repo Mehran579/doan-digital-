@@ -9,6 +9,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float moveSpeed = 5f;
 
     Rigidbody2D rb;
+    Animator animator;
+    SpriteRenderer spriteRenderer;
     Vector2 movement;
     float movementMultiplier = 1f;
     bool movementLocked;
@@ -33,6 +35,8 @@ public class PlayerMovement : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     void OnEnable()
@@ -48,10 +52,28 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         movement = moveAction.action.ReadValue<Vector2>().normalized;
+        UpdateMovementAnimation(movementLocked || CurrentMoveSpeed <= 0f ? Vector2.zero : movement);
     }
 
     void FixedUpdate()
     {
         rb.linearVelocity = movementLocked ? Vector2.zero : movement * moveSpeed * movementMultiplier;
+    }
+
+    void UpdateMovementAnimation(Vector2 direction)
+    {
+        if (animator == null)
+            return;
+
+        bool movingSideways = Mathf.Abs(direction.x) > 0.01f && Mathf.Abs(direction.x) >= Mathf.Abs(direction.y);
+        bool movingUp = direction.y > 0.01f && Mathf.Abs(direction.y) > Mathf.Abs(direction.x);
+        bool movingDown = direction.y < -0.01f && Mathf.Abs(direction.y) >= Mathf.Abs(direction.x);
+
+        if (spriteRenderer != null && movingSideways)
+            spriteRenderer.flipX = direction.x < 0f;
+
+        animator.SetBool("walk", movingSideways);
+        animator.SetBool("walk up", movingUp);
+        animator.SetBool("walk down", movingDown);
     }
 }
