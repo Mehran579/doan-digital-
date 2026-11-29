@@ -32079,10 +32079,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2131936262}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 180, y: -65.305}
+  m_SizeDelta: {x: 328, y: 38.55}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &79966763
 MonoBehaviour:
@@ -69487,10 +69487,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2008387310}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 72.69, y: -7.265}
+  m_SizeDelta: {x: 145.38, y: 14.53}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &175575315
 MonoBehaviour:
@@ -70828,10 +70828,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2008387310}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 290.5, y: -7.265}
+  m_SizeDelta: {x: 75, y: 14.53}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &179323895
 MonoBehaviour:
@@ -114907,6 +114907,7 @@ MonoBehaviour:
   targetObjective: {fileID: 11400000, guid: adda31ce2c1da9c4ebcbeebd7529682d, type: 2}
   targetStepID: collect_planks
   progressAmount: 1
+  dialogueOnCollect: {fileID: 0}
 --- !u!212 &309524470
 SpriteRenderer:
   serializedVersion: 2
@@ -226490,6 +226491,7 @@ MonoBehaviour:
   targetObjective: {fileID: 11400000, guid: adda31ce2c1da9c4ebcbeebd7529682d, type: 2}
   targetStepID: collect_planks
   progressAmount: 1
+  dialogueOnCollect: {fileID: 0}
 --- !u!212 &581922865
 SpriteRenderer:
   serializedVersion: 2
@@ -290973,6 +290975,7 @@ MonoBehaviour:
   targetObjective: {fileID: 11400000, guid: adda31ce2c1da9c4ebcbeebd7529682d, type: 2}
   targetStepID: collect_planks
   progressAmount: 1
+  dialogueOnCollect: {fileID: 0}
 --- !u!212 &749418378
 SpriteRenderer:
   serializedVersion: 2
@@ -308975,10 +308978,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2008387310}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 199.19, y: -7.265}
+  m_SizeDelta: {x: 91.62, y: 14.53}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &789003172
 MonoBehaviour:
@@ -992654,6 +992657,7 @@ MonoBehaviour:
   targetObjective: {fileID: 11400000, guid: adda31ce2c1da9c4ebcbeebd7529682d, type: 2}
   targetStepID: collect_planks
   progressAmount: 1
+  dialogueOnCollect: {fileID: 0}
 --- !u!212 &1333261754
 SpriteRenderer:
   serializedVersion: 2
@@ -1098848,10 +1098852,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2131936262}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 180, y: -37.28}
+  m_SizeDelta: {x: 328, y: 1.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1618196885
 MonoBehaviour:
@@ -1153017,10 +1153021,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2131936262}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 180, y: -99.845}
+  m_SizeDelta: {x: 328, y: 14.53}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1762686761
 MonoBehaviour:
@@ -1185239,6 +1185243,7 @@ GameObject:
   - component: {fileID: 1859699644}
   - component: {fileID: 1859699646}
   - component: {fileID: 1859699645}
+  - component: {fileID: 1859699647}
   m_Layer: 0
   m_Name: water
   m_TagString: Untagged
@@ -1209507,6 +1209512,44 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!19719996 &1859699647
+TilemapCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1859699643}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_MaximumTileChangeCount: 1000
+  m_ExtrusionFactor: 0
+  m_UseDelaunayMesh: 0
 --- !u!1 &1859859717
 GameObject:
   m_ObjectHideFlags: 0
@@ -1442695,10 +1442738,10 @@ RectTransform:
   - {fileID: 179323894}
   m_Father: {fileID: 2131936262}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 180, y: -21.265}
+  m_SizeDelta: {x: 328, y: 14.53}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2008387311
 MonoBehaviour:
@@ -1466430,6 +1466473,7 @@ MonoBehaviour:
   targetObjective: {fileID: 11400000, guid: adda31ce2c1da9c4ebcbeebd7529682d, type: 2}
   targetStepID: collect_planks
   progressAmount: 1
+  dialogueOnCollect: {fileID: 0}
 --- !u!212 &2075946998
 SpriteRenderer:
   serializedVersion: 2
@@ -1490339,7 +1490383,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: -25, y: -25}
-  m_SizeDelta: {x: 360, y: 0}
+  m_SizeDelta: {x: 360, y: 123.11}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &2131936263
 MonoBehaviour:

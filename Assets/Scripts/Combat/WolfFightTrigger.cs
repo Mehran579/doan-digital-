@@ -52,6 +52,9 @@ public sealed class WolfFightTrigger : MonoBehaviour
 
     PlayerMovement playerMovement;
     PlayerSurvivalHealth playerHealth;
+
+    Level1NightCycle nightCycle;
+    bool nightTransitionBlocked;
     TaskAssigner taskAssigner;
     CompanionGroupController companionGroup;
     BoxCollider2D triggerCollider;
@@ -103,7 +106,12 @@ public sealed class WolfFightTrigger : MonoBehaviour
         playerTransform = player;
         playerMovement = player.GetComponent<PlayerMovement>();
         playerHealth = player.GetComponent<PlayerSurvivalHealth>();
-        Level1NightCycle nightCycle = player.GetComponent<Level1NightCycle>();
+        nightCycle = player.GetComponent<Level1NightCycle>();
+        if (nightCycle != null && !nightTransitionBlocked)
+        {
+            nightCycle.BeginCriticalGameplaySequence();
+            nightTransitionBlocked = true;
+        }
         taskAssigner = nightCycle != null ? nightCycle.assigner : null;
         if (taskAssigner == null)
             taskAssigner = TaskAssigner.Instance;
@@ -197,6 +205,9 @@ public sealed class WolfFightTrigger : MonoBehaviour
                         yield return HopWolf(wolf, wolf.transform.position, wolfRingPositions[i], wolfRetreatDuration, wolfJumpHeight * 0.45f);
                     }
                 }
+
+                if (!PlayerCanFight())
+                    break;
 
                 // The key combo only decides whether this wolf is defeated.
                 // Failing it returns directly to the slider QTE on the next loop.
@@ -796,7 +807,7 @@ public sealed class WolfFightTrigger : MonoBehaviour
         if (strongGuyBlocker != null)
             strongGuyBlocker.RestoreAfterFight();
         if (playerMovement != null)
-            playerMovement.SetMovementLocked(false);
+            playerMovement.SetMovementLocked(playerHealth != null && playerHealth.CurrentHealth <= 0);
         if (companionGroup != null)
             companionGroup.EndFightFormation();
         if (activeWolves != null)
@@ -820,6 +831,13 @@ public sealed class WolfFightTrigger : MonoBehaviour
         if (cameraShakeRoutine != null)
             StopCoroutine(cameraShakeRoutine);
         RestoreCameraPosition();
+
+        if (nightTransitionBlocked && nightCycle != null)
+        {
+            nightCycle.EndCriticalGameplaySequence();
+            nightTransitionBlocked = false;
+        }
+
         fightRoutine = null;
     }
 

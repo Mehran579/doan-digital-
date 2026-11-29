@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using TMPro;
 using UnityEngine.UI;
 
 /// <summary>Shared party health and poisonous-bush effects for Level 1.</summary>
@@ -46,6 +47,8 @@ public sealed class PlayerSurvivalHealth : MonoBehaviour
     SpriteRenderer[] partySprites;
     TilemapCollider2D poisonousBushCollider;
     Image healthFill;
+
+    bool isGameOver;
     RectTransform healthFillRect;
 
     public int CurrentHealth => currentHealth;
@@ -351,12 +354,66 @@ public sealed class PlayerSurvivalHealth : MonoBehaviour
 
     public void TakeDamage(int amount, string source = "damage")
     {
+        if (isGameOver || amount <= 0)
+            return;
+
         currentHealth = Mathf.Max(0, currentHealth - amount);
         UpdateHealthBar();
         SetHealthFillColor(new Color(0.72f, 0.25f, 1f, 1f));
         purpleFlashRemaining = healthFlashDuration;
         Debug.Log($"[PlayerSurvivalHealth] Player took {amount} damage from {source}. Health: {currentHealth}/{maxHealth}.", this);
+
+        if (currentHealth <= 0)
+            EnterGameOver();
     }
+
+    void EnterGameOver()
+    {
+        if (isGameOver)
+            return;
+
+        isGameOver = true;
+        if (playerMovement != null)
+            playerMovement.SetMovementLocked(true);
+
+        Time.timeScale = 0f;
+        Canvas canvas = FindFirstObjectByType<Canvas>();
+        if (canvas == null)
+        {
+            Debug.LogError("PlayerSurvivalHealth could not show the Game Over screen because no Canvas exists.", this);
+            return;
+        }
+
+        GameObject overlay = new GameObject("GameOverOverlay", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        overlay.transform.SetParent(canvas.transform, false);
+        overlay.transform.SetAsLastSibling();
+
+        RectTransform overlayRect = (RectTransform)overlay.transform;
+        overlayRect.anchorMin = Vector2.zero;
+        overlayRect.anchorMax = Vector2.one;
+        overlayRect.offsetMin = Vector2.zero;
+        overlayRect.offsetMax = Vector2.zero;
+
+        Image background = overlay.GetComponent<Image>();
+        background.color = new Color(0.02f, 0.025f, 0.04f, 0.9f);
+        background.raycastTarget = true;
+
+        GameObject message = new GameObject("GameOverMessage", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+        message.transform.SetParent(overlay.transform, false);
+        RectTransform messageRect = (RectTransform)message.transform;
+        messageRect.anchorMin = new Vector2(0.1f, 0.32f);
+        messageRect.anchorMax = new Vector2(0.9f, 0.68f);
+        messageRect.offsetMin = Vector2.zero;
+        messageRect.offsetMax = Vector2.zero;
+
+        TextMeshProUGUI label = message.GetComponent<TextMeshProUGUI>();
+        label.text = "GAME OVER\nYour party has fallen.";
+        label.fontSize = 48f;
+        label.alignment = TextAlignmentOptions.Center;
+        label.color = Color.white;
+        label.raycastTarget = false;
+    }
+
 
     static readonly Color NormalHealthColor = new(0.72f, 0.18f, 0.16f, 1f);
 

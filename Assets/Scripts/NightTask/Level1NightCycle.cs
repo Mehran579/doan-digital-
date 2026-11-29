@@ -13,6 +13,8 @@ public class Level1NightCycle : MonoBehaviour
 
     public TaskAssigner assigner;
     GameObject nightCanvas;
+
+    int criticalGameplaySequenceCount;
     PlayerSurvivalHealth playerHealth;
 
     void Start()
@@ -39,16 +41,34 @@ public class Level1NightCycle : MonoBehaviour
         StartCoroutine(ExplorationTimer());
     }
 
+    public void BeginCriticalGameplaySequence()
+    {
+        criticalGameplaySequenceCount++;
+    }
+
+    public void EndCriticalGameplaySequence()
+    {
+        criticalGameplaySequenceCount = Mathf.Max(0, criticalGameplaySequenceCount - 1);
+    }
+
+
     IEnumerator ExplorationTimer()
     {
         float seconds = Random.Range(minExplorationSeconds, maxExplorationSeconds);
         float remaining = seconds;
         while (remaining > 0f)
         {
+            if (criticalGameplaySequenceCount == 0)
+                remaining = Mathf.Max(0f, remaining - Time.deltaTime);
+
             UpdateCountdown(remaining);
             yield return null;
-            remaining -= Time.deltaTime;
         }
+
+        // If the timer expires during a mini-game or QTE, wait until the whole
+        // sequence has finished before starting the night transition.
+        while (criticalGameplaySequenceCount > 0)
+            yield return null;
 
         UpdateCountdown(0f);
         SetCountdownVisible(false);

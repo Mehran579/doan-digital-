@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Scout : MonoBehaviour
 {
-    private static Material silhouetteMaterial;
+
 
     [Header("Detection")]
     [SerializeField] private float detectionRadius = 8f;
@@ -76,23 +76,23 @@ public class Scout : MonoBehaviour
         if (original == null || original.sprite == null)
             return;
 
-        EnsureSilhouetteMaterial();
-        if (silhouetteMaterial == null)
-            return;
-
         GameObject outlineContainer = new GameObject("ScoutOutline");
         outlineContainer.transform.SetParent(collectibleObj.transform, false);
         outlineContainer.transform.localPosition = Vector3.zero;
         outlineContainer.transform.localRotation = Quaternion.identity;
         outlineContainer.transform.localScale = Vector3.one;
 
-        // 4 cardinal offsets create an even, crisp outline around any sprite geometry
-        Vector2[] offsets = new Vector2[]
+        float diagonal = outlineThickness * 0.7f;
+        Vector2[] offsets =
         {
             new Vector2(-outlineThickness, 0f),
             new Vector2(outlineThickness, 0f),
             new Vector2(0f, -outlineThickness),
-            new Vector2(0f, outlineThickness)
+            new Vector2(0f, outlineThickness),
+            new Vector2(-diagonal, -diagonal),
+            new Vector2(-diagonal, diagonal),
+            new Vector2(diagonal, -diagonal),
+            new Vector2(diagonal, diagonal)
         };
 
         for (int i = 0; i < offsets.Length; i++)
@@ -105,38 +105,19 @@ public class Scout : MonoBehaviour
 
             SpriteRenderer sr = sub.AddComponent<SpriteRenderer>();
             sr.sprite = original.sprite;
-            sr.sharedMaterial = silhouetteMaterial;
+            // Reuse the sprite's render-pipeline material so the highlight
+            // follows the same 2D rendering path as the collectible artwork.
+            sr.sharedMaterial = original.sharedMaterial;
             sr.color = outlineColor;
-
-            // Exactly match original renderer's sorting layer and render just behind it
             sr.sortingLayerID = original.sortingLayerID;
-            sr.sortingOrder = original.sortingOrder + sortingOrderOffset;
-
+            sr.sortingOrder = original.sortingOrder + Mathf.Min(sortingOrderOffset, -1);
             sr.flipX = original.flipX;
             sr.flipY = original.flipY;
+            sr.maskInteraction = original.maskInteraction;
         }
     }
 
-    private static void EnsureSilhouetteMaterial()
-    {
-        if (silhouetteMaterial != null)
-            return;
 
-        // GUI/Text Shader replaces texture rgb with pure solid color while preserving sprite alpha
-        Shader shader = Shader.Find("Hidden/SolidWhite");
-        if (shader == null)
-            shader = Shader.Find("GUI/Text Shader");
-        if (shader == null)
-            shader = Shader.Find("Sprites/Default");
-
-        if (shader != null)
-        {
-            silhouetteMaterial = new Material(shader)
-            {
-                hideFlags = HideFlags.HideAndDontSave
-            };
-        }
-    }
 
     private void RemoveOutline(GameObject collectibleObj)
     {
@@ -163,12 +144,5 @@ public class Scout : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, detectionRadius);
     }
 
-    private void OnDestroy()
-    {
-        if (silhouetteMaterial != null)
-        {
-            Destroy(silhouetteMaterial);
-            silhouetteMaterial = null;
-        }
-    }
+
 }
