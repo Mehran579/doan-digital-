@@ -275129,8 +275129,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42cb0badc2374d738440eef4c0aa7621, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Level1NightCycle
-  minExplorationSeconds: 180
-  maxExplorationSeconds: 180
+  minExplorationSeconds: 10
+  maxExplorationSeconds: 10
   countdownText: {fileID: 700000003}
   assigner: {fileID: 1666587861}
 --- !u!114 &707015150
@@ -1497754,7 +1497754,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2426459197768231892, guid: d4a894f29b5fce848abfe2bedf9cddfd, type: 3}
       propertyPath: m_AdditionalShaderChannelsFlag
-      value: 25
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2442963039578043411, guid: d4a894f29b5fce848abfe2bedf9cddfd, type: 3}
       propertyPath: m_AnchorMax.x

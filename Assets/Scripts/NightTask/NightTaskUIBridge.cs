@@ -5,7 +5,7 @@ namespace DoNotStray
 {
     public class NightTaskUIBridge : MonoBehaviour
     {
-        [Header("Task Selection (0: Firewood, 1: Water, 2: Food)")]
+        [Header("Drop targets (0: Firewood, 1: Water, 2: Food)")]
         [SerializeField] Button btnTaskWood;
         [SerializeField] Button btnTaskWater;
         [SerializeField] Button btnTaskFood;
@@ -43,22 +43,13 @@ namespace DoNotStray
                 return;
             }
 
-            if (btnTaskWood != null)
-                btnTaskWood.onClick.AddListener(() => assigner.SelectTask(0));
-
-            if (btnTaskWater != null)
-                btnTaskWater.onClick.AddListener(() => assigner.SelectTask(1));
-
-            if (btnTaskFood != null)
-                btnTaskFood.onClick.AddListener(() => assigner.SelectTask(2));
-
             if (btnSurvivors != null)
             {
                 for (int i = 0; i < btnSurvivors.Length; i++)
                 {
                     int idx = i;
                     if (btnSurvivors[idx] != null)
-                        btnSurvivors[idx].onClick.AddListener(() => assigner.ClickSurvivorByIndex(idx));
+                        btnSurvivors[idx].onClick.AddListener(() => assigner.SelectSurvivorForDetailsByIndex(idx));
                 }
             }
 

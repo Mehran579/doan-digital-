@@ -13,6 +13,10 @@ MonoBehaviour:
   m_Name: Axe Obtained
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
-  - speaker: Leader
+  - speakerMode: 1
+    existingSpeakerKey: Player
+    newSpeakerName: 
+    newSpeakerPortrait: {fileID: 0}
+    speaker: 
     portrait: {fileID: 0}
     text: Axe obtained.
