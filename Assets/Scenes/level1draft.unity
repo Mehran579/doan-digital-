@@ -197502,6 +197502,7 @@ GameObject:
   - component: {fileID: 506589209}
   - component: {fileID: 506589208}
   - component: {fileID: 506589211}
+  - component: {fileID: 506589212}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -197552,7 +197553,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 10
+  orthographic size: 7.5
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -197627,6 +197628,25 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &506589212
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 506589207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba30f2fc0571fe4e987106cb66bde64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinimapController
+  idleZoomSize: 7.5
+  movingZoomSize: 8.5
+  zoomSmoothness: 3.5
+  movementThreshold: 0.01
+  minimapOrthographicSize: 24
+  minimapSize: {x: 276, y: 206}
+  minimapMargin: {x: 24, y: 100}
 --- !u!1 &506939283
 GameObject:
   m_ObjectHideFlags: 0
