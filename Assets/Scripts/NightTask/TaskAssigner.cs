@@ -19,6 +19,7 @@ public class TaskAssigner : MonoBehaviour
 
     [SerializeField] NightUIManager ui;
     [SerializeField] bool beginOnStart = true;
+    bool firstNightTutorialShown;
 
     Config cfg; Inventory inv; List<Survivor> team;
     // Always exactly 3 parties, one per task. Nobody travels anywhere, it is only UI and maths.
@@ -164,6 +165,25 @@ public class TaskAssigner : MonoBehaviour
             ui.ClearSelectedSurvivor();
         else
             ui.ShowSurvivor(selected, parties, nightsInLevel);
+
+        ShowFirstNightTutorialIfNeeded();
+    }
+
+    void ShowFirstNightTutorialIfNeeded()
+    {
+        if (night != 1 || firstNightTutorialShown)
+            return;
+
+        DialogueData tutorial = Resources.Load<DialogueData>("Dialogue/FirstNightTutorial");
+        DialogueManager dialogueManager = DialogueManager.Instance;
+        if (tutorial == null || dialogueManager == null)
+            return;
+
+        firstNightTutorialShown = true;
+        if (dialogueManager.IsActive)
+            dialogueManager.QueueDialogue(tutorial);
+        else
+            dialogueManager.StartDialogue(tutorial);
     }
 
     // Hook to the three task cards: 0 = Firewood, 1 = Water, 2 = Food

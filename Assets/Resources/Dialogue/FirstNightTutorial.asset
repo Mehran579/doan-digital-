@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f05fd1511d46bbc4fb286bc4b6ae0f79, type: 3}
+  m_Name: FirstNightTutorial
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  lines:
+  - speakerMode: 0
+    existingSpeakerKey: Tutorial Guy
+    newSpeakerName:
+    newSpeakerPortrait: {fileID: 0}
+    speaker: Tutorial Guy
+    portrait: {fileID: -2532280792114013211, guid: a97bebd0c8929984894da07466250399, type: 3}
+    text: Welcome to the night board. The bars at the top show how much Firewood, Water, and Food you have. Each bar shows stock out of storage; the pale tick marks what everyone needs tonight.
+  - speakerMode: 0
+    existingSpeakerKey: Tutorial Guy
+    newSpeakerName:
+    newSpeakerPortrait: {fileID: 0}
+    speaker: Tutorial Guy
+    portrait: {fileID: -2532280792114013211, guid: a97bebd0c8929984894da07466250399, type: 3}
+    text: The three panels above are scavenging tasks. Drag a survivor card into a slot to assign them. To change an assignment, drag the card back to At Camp.
+  - speakerMode: 0
+    existingSpeakerKey: Tutorial Guy
+    newSpeakerName:
+    newSpeakerPortrait: {fileID: 0}
+    speaker: Tutorial Guy
+    portrait: {fileID: -2532280792114013211, guid: a97bebd0c8929984894da07466250399, type: 3}
+    text: Cards still at camp are available. Click one to see their profile: Luck and Escape, resource find chances around the pentagon, risk for their current assignment, and how many items they can carry.
+  - speakerMode: 0
+    existingSpeakerKey: Tutorial Guy
+    newSpeakerName:
+    newSpeakerPortrait: {fileID: 0}
+    speaker: Tutorial Guy
+    portrait: {fileID: -2532280792114013211, guid: a97bebd0c8929984894da07466250399, type: 3}
+    text: When your team is ready, press Start Scavenging. The screen fades to the night report, then brings you back here for the next evening. You're in charge now.

@@ -24,22 +24,21 @@ namespace DoNotStray
         [SerializeField] TMP_Text firewoodText;
         [SerializeField] TMP_Text waterText;
         [SerializeField] TMP_Text foodText;
+        [SerializeField] ResourceMeter firewoodMeter;
+        [SerializeField] ResourceMeter waterMeter;
+        [SerializeField] ResourceMeter foodMeter;
 
         [Header("Selected survivor")]
         [SerializeField] TMP_Text selNameText;
         [SerializeField] TMP_Text selStatusText;
-        [SerializeField] TMP_Text selLuckText;
-        [SerializeField] TMP_Text selEscapeText;
-        [SerializeField] TMP_Text selCapacityText;
-        [SerializeField] TMP_Text selFindText;
         [SerializeField] TMP_Text selRiskText;
+        [SerializeField] SurvivorRadarChart survivorRadar;
+        [SerializeField] TMP_Text[] survivorProfileValues;
+        [SerializeField] TMP_Text capacityBadgeText;
 
         [Header("Assignments")]
         [SerializeField] TMP_Text assignmentsText;
         [SerializeField] TMP_Text taskSelectionText;
-        [SerializeField] TMP_Text firewoodPartyText;
-        [SerializeField] TMP_Text waterPartyText;
-        [SerializeField] TMP_Text foodPartyText;
         [SerializeField] TMP_Text[] firewoodSlotTexts;
         [SerializeField] TMP_Text[] waterSlotTexts;
         [SerializeField] TMP_Text[] foodSlotTexts;
@@ -51,7 +50,6 @@ namespace DoNotStray
         [Header("Survivor Cards")]
         [SerializeField] Button[] survivorCardButtons;
         [SerializeField] TMP_Text[] survivorCardNameTexts;
-        [SerializeField] TMP_Text[] survivorCardStatusTexts;
 
         [Header("Plan preview")]
         [SerializeField] TMP_Text planSafeText;
@@ -63,6 +61,7 @@ namespace DoNotStray
         [Header("Morning report")]
         [SerializeField] TMP_Text morningReportText;
         [SerializeField] GameObject assignmentScreen;
+        [SerializeField] CanvasGroup assignmentScreenGroup;
         [SerializeField] GameObject reportScreen;
         [SerializeField] CanvasGroup reportFadeGroup;
         [SerializeField, Min(0f)] float reportFadeDuration = 2.5f;
@@ -75,6 +74,11 @@ namespace DoNotStray
         readonly List<string> morningReportLines = new List<string>();
         int previousDialogueCanvasOrder;
         bool changedDialogueCanvasOrder;
+        int previousAssignmentDialogueCanvasOrder;
+        bool changedAssignmentDialogueCanvasOrder;
+        bool assignmentInputLocked;
+        bool assignmentWasInteractable;
+        bool assignmentWasBlockingRaycasts;
 
         void Awake()
         {
@@ -87,10 +91,6 @@ namespace DoNotStray
             if (foodText == null) foodText = FindText(texts, "FoodText");
             if (selNameText == null) selNameText = FindText(texts, "SelNameText");
             if (selStatusText == null) selStatusText = FindText(texts, "SelStatusText");
-            if (selLuckText == null) selLuckText = FindText(texts, "SelLuckText");
-            if (selEscapeText == null) selEscapeText = FindText(texts, "SelEscapeText");
-            if (selCapacityText == null) selCapacityText = FindText(texts, "SelCapacityText");
-            if (selFindText == null) selFindText = FindText(texts, "SelFindText");
             if (selRiskText == null) selRiskText = FindText(texts, "SelRiskText");
             if (assignmentsText == null) assignmentsText = FindText(texts, "AssignmentsText");
             if (morningReportText == null) morningReportText = FindText(texts, "MorningReportText");
@@ -99,6 +99,12 @@ namespace DoNotStray
             {
                 Transform screen = transform.Find("AssignmentScreen");
                 if (screen != null) assignmentScreen = screen.gameObject;
+            }
+            if (assignmentScreenGroup == null && assignmentScreen != null)
+            {
+                assignmentScreenGroup = assignmentScreen.GetComponent<CanvasGroup>();
+                if (assignmentScreenGroup == null)
+                    assignmentScreenGroup = assignmentScreen.AddComponent<CanvasGroup>();
             }
             if (reportScreen == null)
             {
@@ -114,6 +120,60 @@ namespace DoNotStray
             if (planFoodText == null) planFoodText = FindText(texts, "PlanFoodText");
         }
 
+        void OnEnable()
+        {
+            DialogueManager.OnDialogueStarted += LockAssignmentScreenForDialogue;
+            DialogueManager.OnDialogueEnded += UnlockAssignmentScreenAfterDialogue;
+            if (DialogueManager.Instance != null && DialogueManager.Instance.IsActive)
+                LockAssignmentScreenForDialogue();
+        }
+
+        void OnDisable()
+        {
+            DialogueManager.OnDialogueStarted -= LockAssignmentScreenForDialogue;
+            DialogueManager.OnDialogueEnded -= UnlockAssignmentScreenAfterDialogue;
+            UnlockAssignmentScreenAfterDialogue();
+        }
+
+        void LockAssignmentScreenForDialogue()
+        {
+            if (assignmentScreenGroup != null)
+            {
+                if (!assignmentInputLocked)
+                {
+                    assignmentWasInteractable = assignmentScreenGroup.interactable;
+                    assignmentWasBlockingRaycasts = assignmentScreenGroup.blocksRaycasts;
+                }
+                assignmentInputLocked = true;
+                assignmentScreenGroup.interactable = false;
+                assignmentScreenGroup.blocksRaycasts = false;
+            }
+
+            DialogueManager dialogueManager = DialogueManager.Instance;
+            if (dialogueManager != null && !changedAssignmentDialogueCanvasOrder)
+            {
+                previousAssignmentDialogueCanvasOrder = dialogueManager.CanvasSortingOrder;
+                changedAssignmentDialogueCanvasOrder = true;
+                dialogueManager.SetCanvasSortingOrder(ReportDialogueSortingOrder);
+            }
+        }
+
+        void UnlockAssignmentScreenAfterDialogue()
+        {
+            if (assignmentInputLocked && assignmentScreenGroup != null)
+            {
+                assignmentScreenGroup.interactable = assignmentWasInteractable;
+                assignmentScreenGroup.blocksRaycasts = assignmentWasBlockingRaycasts;
+            }
+            assignmentInputLocked = false;
+
+            if (changedAssignmentDialogueCanvasOrder && DialogueManager.Instance != null)
+            {
+                DialogueManager.Instance.SetCanvasSortingOrder(previousAssignmentDialogueCanvasOrder);
+                changedAssignmentDialogueCanvasOrder = false;
+            }
+        }
+
         static TMP_Text FindText(List<TMP_Text> texts, string name)
         {
             return texts.FirstOrDefault(t => t.name == name);
@@ -123,7 +183,7 @@ namespace DoNotStray
         public void Init(Config config, Inventory inventory, List<Survivor> survivors)
         {
             cfg = config; inv = inventory; team = survivors;
-            RefreshSurvivorCards(null);
+            RefreshSurvivorCards();
         }
 
         // ---------- top bar ----------
@@ -150,8 +210,18 @@ namespace DoNotStray
             Set(firewoodText, InvLine("Firewood", Resource.Firewood, peopleAlive));
             Set(waterText, InvLine("Water", Resource.Water, peopleAlive));
             Set(foodText, InvLine("Food", Resource.Food, peopleAlive));
+            UpdateResourceMeter(firewoodMeter, Resource.Firewood, peopleAlive);
+            UpdateResourceMeter(waterMeter, Resource.Water, peopleAlive);
+            UpdateResourceMeter(foodMeter, Resource.Food, peopleAlive);
             bool fire = inv.Stock[Resource.Firewood] >= Inventory.Need(Resource.Firewood, peopleAlive, cfg);
             Set(campWarningText, fire ? "" : Color("Not enough firewood: attacks at night are more likely", "#ff8a5c"));
+        }
+
+        void UpdateResourceMeter(ResourceMeter meter, Resource resource, int peopleAlive)
+        {
+            if (meter == null || inv == null || cfg == null)
+                return;
+            meter.SetValues(inv.Stock[resource], inv.Max[resource], Inventory.Need(resource, peopleAlive, cfg));
         }
 
         string InvLine(string label, Resource r, int peopleAlive)
@@ -166,23 +236,37 @@ namespace DoNotStray
         {
             Set(selNameText, s.Name);
             Set(selStatusText, s.Status + (s.Hurt ? ", hurt" : ""));
-            Set(selLuckText, "Luck today " + s.TodayLuck.ToString("0") + " (base " + s.BaseLuck.ToString("0") + ")");
-            Set(selEscapeText, "Escape " + s.Escape.ToString("0"));
-            Set(selCapacityText, "Carries up to " + s.Capacity + " items" + (selEscapeText == null ? ". Escape " + s.Escape.ToString("0") : ""));
 
-            var find = new List<string>();
+            float[] findValues = new float[3];
+            int findIndex = 0;
             foreach (Resource r in System.Enum.GetValues(typeof(Resource)))
             {
                 var solo = new Party { Task = r, Members = { s } };
-                find.Add(r + " " + (Formulas.FindChance(s, solo, cfg) * 100).ToString("0") + "%");
+                if (findIndex < findValues.Length)
+                    findValues[findIndex++] = (float)Formulas.FindChance(s, solo, cfg);
             }
-            Set(selFindText, "Finds: " + string.Join(", ", find));
+
+            if (survivorRadar != null)
+                survivorRadar.SetValues((float)s.TodayLuck, (float)s.Escape, findValues[0], findValues[1], findValues[2]);
+            SetProfileValue(0, "LUCK", s.TodayLuck.ToString("0") + "   <size=85%>(base " + s.BaseLuck.ToString("0") + ")</size>");
+            SetProfileValue(1, "ESCAPE", s.Escape.ToString("0"));
+            SetProfileValue(2, "FIREWOOD", (findValues[0] * 100f).ToString("0") + "%");
+            SetProfileValue(3, "WATER", (findValues[1] * 100f).ToString("0") + "%");
+            SetProfileValue(4, "FOOD", (findValues[2] * 100f).ToString("0") + "%");
+            Set(capacityBadgeText, "CARRIES UP TO " + s.Capacity + " ITEMS");
 
             // One risk number: their current assignment, or going alone if not assigned yet
             var current = parties.FirstOrDefault(p => p.Members.Contains(s))
                           ?? new Party { Members = { s } };
             Set(selRiskText, "Risk: " + Risk(Formulas.KidnapChance(s, current, nightsInLevel, cfg)));
 
+        }
+
+        void SetProfileValue(int index, string label, string value)
+        {
+            if (survivorProfileValues == null || index >= survivorProfileValues.Length || survivorProfileValues[index] == null)
+                return;
+            survivorProfileValues[index].text = label + "   <b><color=#E3DFC7>" + value + "</color></b>";
         }
 
         // ---------- assignments list ----------
@@ -202,10 +286,7 @@ namespace DoNotStray
             FillTaskSlots(firewoodSlotTexts, parties.FirstOrDefault(p => p.Task == Resource.Firewood), nightsInLevel);
             FillTaskSlots(waterSlotTexts, parties.FirstOrDefault(p => p.Task == Resource.Water), nightsInLevel);
             FillTaskSlots(foodSlotTexts, parties.FirstOrDefault(p => p.Task == Resource.Food), nightsInLevel);
-            Set(firewoodPartyText, "PARTY " + parties.FirstOrDefault(p => p.Task == Resource.Firewood)?.Members.Count);
-            Set(waterPartyText, "PARTY " + parties.FirstOrDefault(p => p.Task == Resource.Water)?.Members.Count);
-            Set(foodPartyText, "PARTY " + parties.FirstOrDefault(p => p.Task == Resource.Food)?.Members.Count);
-            RefreshSurvivorCards(parties);
+            RefreshSurvivorCards();
         }
 
         void PlaceSurvivorCards(List<Party> parties)
@@ -281,8 +362,9 @@ namespace DoNotStray
             }
         }
 
-        void RefreshSurvivorCards(List<Party> parties)
+        void RefreshSurvivorCards()
         {
+            RefreshSurvivorTrayLayout();
             if (team == null)
                 return;
 
@@ -290,17 +372,70 @@ namespace DoNotStray
             {
                 Survivor survivor = team[i];
                 bool ready = survivor.Status == Status.Ready;
-                string assignment = parties == null
-                    ? "AT CAMP"
-                    : parties.FirstOrDefault(p => p.Members.Contains(survivor))?.Task.ToString().ToUpperInvariant() ?? "AT CAMP";
-
                 if (survivorCardNameTexts != null && i < survivorCardNameTexts.Length)
-                    Set(survivorCardNameTexts[i], survivor.Name);
-                if (survivorCardStatusTexts != null && i < survivorCardStatusTexts.Length)
-                    Set(survivorCardStatusTexts[i], ready ? assignment : survivor.Status.ToString().ToUpperInvariant());
+                {
+                    TMP_Text nameText = survivorCardNameTexts[i];
+                    Set(nameText, survivor.Name);
+                    if (nameText != null)
+                    {
+                        RectTransform nameRect = nameText.rectTransform;
+                        nameRect.anchorMin = new Vector2(0.025f, 0.01f);
+                        nameRect.anchorMax = new Vector2(0.975f, 0.17f);
+                        nameRect.offsetMin = Vector2.zero;
+                        nameRect.offsetMax = Vector2.zero;
+                    }
+                }
+
                 if (survivorCardButtons != null && i < survivorCardButtons.Length && survivorCardButtons[i] != null)
-                    survivorCardButtons[i].interactable = ready;
+                {
+                    Button cardButton = survivorCardButtons[i];
+                    cardButton.interactable = ready;
+
+                    TMP_Text oldStatusText = cardButton.GetComponentsInChildren<TMP_Text>(true)
+                        .FirstOrDefault(text => text.name.StartsWith("SurvivorStatus_", System.StringComparison.Ordinal));
+                    if (oldStatusText != null)
+                    {
+                        oldStatusText.text = "";
+                        oldStatusText.gameObject.SetActive(false);
+                    }
+
+                    string cardName = cardButton.name.StartsWith("Card_", System.StringComparison.Ordinal)
+                        ? cardButton.name.Substring("Card_".Length)
+                        : "";
+                    Transform portrait = !string.IsNullOrEmpty(cardName)
+                        ? cardButton.transform.Find("Portrait_" + cardName)
+                        : null;
+                    if (portrait != null)
+                    {
+                        Image portraitImage = portrait.GetComponent<Image>();
+                        if (portraitImage != null)
+                            portraitImage.preserveAspect = true;
+
+                        Transform plusPlaceholder = portrait.Find("PortraitPlus_" + cardName);
+                        if (plusPlaceholder != null)
+                            plusPlaceholder.gameObject.SetActive(false);
+
+                        RectTransform portraitRect = portrait as RectTransform;
+                        if (portraitRect != null)
+                        {
+                            portraitRect.anchorMin = new Vector2(0.12f, 0.18f);
+                            portraitRect.anchorMax = new Vector2(0.88f, 0.96f);
+                            portraitRect.offsetMin = Vector2.zero;
+                            portraitRect.offsetMax = Vector2.zero;
+                        }
+                    }
+                }
             }
+        }
+
+        void RefreshSurvivorTrayLayout()
+        {
+            if (survivorCardTray == null)
+                return;
+
+            GridLayoutGroup grid = survivorCardTray.GetComponent<GridLayoutGroup>();
+            if (grid != null)
+                grid.constraintCount = Mathf.Max(1, survivorCardTray.childCount);
         }
 
         // ---------- plan preview (runs 1,000 simulated evenings, call when assignments change) ----------
@@ -450,8 +585,12 @@ namespace DoNotStray
 
         public void ClearSelectedSurvivor()
         {
-            Set(selNameText, ""); Set(selStatusText, ""); Set(selLuckText, ""); Set(selEscapeText, "");
-            Set(selCapacityText, ""); Set(selFindText, ""); Set(selRiskText, "");
+            Set(selNameText, ""); Set(selStatusText, ""); Set(selRiskText, "");
+            if (survivorRadar != null)
+                survivorRadar.SetValues(0f, 0f, 0f, 0f, 0f);
+            if (survivorProfileValues != null)
+                foreach (TMP_Text value in survivorProfileValues) Set(value, "");
+            Set(capacityBadgeText, "");
         }
 
         // ---------- helpers ----------

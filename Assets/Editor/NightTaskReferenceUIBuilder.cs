@@ -80,10 +80,12 @@ public static class NightTaskReferenceUIBuilder
 
         GameObject assignmentScreen = CreatePanel(root.transform, "AssignmentScreen", Ink,
             Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, panelSprite, true);
-        CreateTopBar(assignmentScreen.transform, font, panelSprite);
+        CanvasGroup assignmentScreenGroup = assignmentScreen.AddComponent<CanvasGroup>();
+        assignmentScreenGroup.interactable = true;
+        assignmentScreenGroup.blocksRaycasts = true;
+        ResourceMeter[] resourceMeters = CreateTopBar(assignmentScreen.transform, font, panelSprite);
 
         Button[] taskButtons = new Button[3];
-        TMP_Text[] partyTexts = new TMP_Text[3];
         TMP_Text[][] slotTexts = new TMP_Text[3][];
         RectTransform[][] slotContainers = new RectTransform[3][];
         string[] taskNames = { "FIREWOOD", "WATER", "FOOD" };
@@ -101,10 +103,6 @@ public static class NightTaskReferenceUIBuilder
             CreateText(taskPanel.transform, taskNames[task] + "Title", taskNames[task], 28, FontStyles.Bold,
                 taskColors[task], TextAlignmentOptions.MidlineLeft,
                 new Vector2(0.05f, 0.83f), new Vector2(0.65f, 0.98f), Vector2.zero, Vector2.zero, font);
-            partyTexts[task] = CreateText(taskPanel.transform, taskNames[task] + "PartyCount", "PARTY 0", 16,
-                FontStyles.Bold, Muted, TextAlignmentOptions.MidlineRight,
-                new Vector2(0.68f, 0.84f), new Vector2(0.96f, 0.97f), Vector2.zero, Vector2.zero, font);
-
             GameObject slotGridObject = CreateEmpty(taskPanel.transform, taskNames[task] + "Slots",
                 new Vector2(0.035f, 0.045f), new Vector2(0.965f, 0.80f), Vector2.zero, Vector2.zero);
             GridLayoutGroup grid = slotGridObject.AddComponent<GridLayoutGroup>();
@@ -154,49 +152,72 @@ public static class NightTaskReferenceUIBuilder
 
         Button[] survivorButtons = new Button[SlotCount];
         TMP_Text[] survivorNames = new TMP_Text[SlotCount];
-        TMP_Text[] survivorStatuses = new TMP_Text[SlotCount];
+        string[] rosterCardNames = { "Nurse", "Botanist", "Detective", "Scout", "StrongGuy", "TutorialGuy" };
         for (int i = 0; i < SlotCount; i++)
         {
-            GameObject card = CreatePanel(cardGridObject.transform, "Survivor_" + i, PanelDeep,
+            string cardName = rosterCardNames[i];
+            GameObject card = CreatePanel(cardGridObject.transform, "Card_" + cardName, PanelDeep,
                 Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, panelSprite, true);
             survivorButtons[i] = MakeButton(card, new Color(1, 1, 1, 0.02f));
             card.AddComponent<SurvivorCardDragHandler>().Configure(i, assigner);
 
-            GameObject portraitSpace = CreatePanel(card.transform, "PortraitPlaceholder_" + i, Ink,
-                new Vector2(0.12f, 0.34f), new Vector2(0.88f, 0.96f), Vector2.zero, Vector2.zero, panelSprite, true);
+            GameObject portraitSpace = CreatePanel(card.transform, "Portrait_" + cardName, Ink,
+                new Vector2(0.12f, 0.18f), new Vector2(0.88f, 0.96f), Vector2.zero, Vector2.zero, panelSprite, true);
             portraitSpace.GetComponent<Image>().raycastTarget = false;
             Outline portraitOutline = portraitSpace.AddComponent<Outline>();
             portraitOutline.effectColor = Edge;
             portraitOutline.effectDistance = new Vector2(2, -2);
-            CreateText(portraitSpace.transform, "PortraitPlus_" + i, "+", 28, FontStyles.Bold,
-                new Color(Muted.r, Muted.g, Muted.b, 0.35f), TextAlignmentOptions.Center, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, font);
-
-            survivorNames[i] = CreateText(card.transform, "SurvivorName_" + i, "SURVIVOR", 15,
+            survivorNames[i] = CreateText(card.transform, "SurvivorName_" + cardName, "SURVIVOR", 15,
                 FontStyles.Bold, Paper, TextAlignmentOptions.Center,
-                new Vector2(0.025f, 0.14f), new Vector2(0.975f, 0.32f), Vector2.zero, Vector2.zero, font);
-            survivorStatuses[i] = CreateText(card.transform, "SurvivorStatus_" + i, "AT CAMP", 12,
-                FontStyles.Bold, Moss, TextAlignmentOptions.Center,
-                new Vector2(0.025f, 0.015f), new Vector2(0.975f, 0.15f), Vector2.zero, Vector2.zero, font);
+                new Vector2(0.025f, 0.01f), new Vector2(0.975f, 0.17f), Vector2.zero, Vector2.zero, font);
         }
 
         GameObject detailsPanel = CreatePanel(assignmentScreen.transform, "SurvivorDetailsPanel", Panel,
             new Vector2(0.565f, 0.18f), new Vector2(0.988f, 0.475f), Vector2.zero, Vector2.zero, panelSprite, true);
         TMP_Text selName = CreateText(detailsPanel.transform, "SelNameText", "SELECT A SURVIVOR", 25,
             FontStyles.Bold, Paper, TextAlignmentOptions.MidlineLeft,
-            new Vector2(0.04f, 0.78f), new Vector2(0.96f, 0.97f), Vector2.zero, Vector2.zero, font);
+            new Vector2(0.04f, 0.79f), new Vector2(0.56f, 0.97f), Vector2.zero, Vector2.zero, font);
         TMP_Text selStatus = CreateText(detailsPanel.transform, "SelStatusText", "Click a survivor card to see their status and risk.", 18,
             FontStyles.Normal, Muted, TextAlignmentOptions.MidlineLeft,
-            new Vector2(0.04f, 0.62f), new Vector2(0.96f, 0.80f), Vector2.zero, Vector2.zero, font);
-        TMP_Text selLuck = CreateText(detailsPanel.transform, "SelLuckText", "", 17, FontStyles.Normal, Paper,
-            TextAlignmentOptions.MidlineLeft, new Vector2(0.04f, 0.48f), new Vector2(0.48f, 0.65f), Vector2.zero, Vector2.zero, font);
-        TMP_Text selEscape = CreateText(detailsPanel.transform, "SelEscapeText", "", 17, FontStyles.Bold, Paper,
-            TextAlignmentOptions.MidlineLeft, new Vector2(0.52f, 0.48f), new Vector2(0.96f, 0.65f), Vector2.zero, Vector2.zero, font);
-        TMP_Text selCapacity = CreateText(detailsPanel.transform, "SelCapacityText", "", 17, FontStyles.Normal, Paper,
-            TextAlignmentOptions.MidlineLeft, new Vector2(0.04f, 0.33f), new Vector2(0.48f, 0.50f), Vector2.zero, Vector2.zero, font);
+            new Vector2(0.04f, 0.66f), new Vector2(0.48f, 0.79f), Vector2.zero, Vector2.zero, font);
         TMP_Text selRisk = CreateText(detailsPanel.transform, "SelRiskText", "", 19, FontStyles.Bold, Paper,
-            TextAlignmentOptions.MidlineLeft, new Vector2(0.52f, 0.33f), new Vector2(0.96f, 0.50f), Vector2.zero, Vector2.zero, font);
-        TMP_Text selFind = CreateText(detailsPanel.transform, "SelFindText", "", 16, FontStyles.Normal, Muted,
-            TextAlignmentOptions.MidlineLeft, new Vector2(0.04f, 0.06f), new Vector2(0.96f, 0.34f), Vector2.zero, Vector2.zero, font);
+            TextAlignmentOptions.MidlineLeft, new Vector2(0.56f, 0.66f), new Vector2(0.96f, 0.79f), Vector2.zero, Vector2.zero, font);
+
+        GameObject radarObject = CreateEmpty(detailsPanel.transform, "SurvivorRadarChart",
+            new Vector2(0.035f, 0.035f), new Vector2(0.485f, 0.60f), Vector2.zero, Vector2.zero);
+        SurvivorRadarChart radar = radarObject.AddComponent<SurvivorRadarChart>();
+
+        string[] axisNames = { "Luck", "Escape", "Firewood", "Water", "Food" };
+        string[] axisValues = { "LUCK", "ESCAPE", "FIREWOOD", "WATER", "FOOD" };
+        Vector2[] axisMins =
+        {
+            new Vector2(0.17f, 0.565f), new Vector2(0.36f, 0.415f), new Vector2(0.36f, 0.225f),
+            new Vector2(0.17f, 0.005f), new Vector2(0.005f, 0.415f)
+        };
+        Vector2[] axisMaxs =
+        {
+            new Vector2(0.35f, 0.645f), new Vector2(0.535f, 0.495f), new Vector2(0.545f, 0.305f),
+            new Vector2(0.35f, 0.065f), new Vector2(0.16f, 0.495f)
+        };
+        for (int i = 0; i < axisNames.Length; i++)
+            CreateText(detailsPanel.transform, "RadarAxis_" + axisNames[i], axisValues[i], 11,
+                FontStyles.Bold, Paper, TextAlignmentOptions.Center, axisMins[i], axisMaxs[i], Vector2.zero, Vector2.zero, font);
+
+        string[] profileNames = { "LUCK", "ESCAPE", "FIREWOOD", "WATER", "FOOD" };
+        string[] profileDefaults = { "LUCK   --", "ESCAPE   --", "FIREWOOD   --%", "WATER   --%", "FOOD   --%" };
+        TMP_Text[] profileValues = new TMP_Text[profileNames.Length];
+        for (int i = 0; i < profileNames.Length; i++)
+        {
+            float top = 0.58f - i * 0.10f;
+            profileValues[i] = CreateText(detailsPanel.transform, "Profile_" + profileNames[i], profileDefaults[i], 14,
+                FontStyles.Normal, Muted, TextAlignmentOptions.MidlineLeft,
+                new Vector2(0.55f, top - 0.09f), new Vector2(0.96f, top), Vector2.zero, Vector2.zero, font);
+        }
+
+        GameObject capacityBadge = CreatePanel(detailsPanel.transform, "CapacityBadge", new Color(0.16f, 0.27f, 0.19f, 1f),
+            new Vector2(0.55f, 0.015f), new Vector2(0.96f, 0.085f), Vector2.zero, Vector2.zero, panelSprite, true);
+        TMP_Text capacityBadgeText = CreateText(capacityBadge.transform, "CapacityBadgeText", "CARRIES UP TO -- ITEMS", 13,
+            FontStyles.Bold, Paper, TextAlignmentOptions.Center, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, font);
 
         Button startScavenging = CreateButton(assignmentScreen.transform, "BtnStartNight", "START SCAVENGING", Orange,
             Paper, 38, FontStyles.Bold, new Vector2(0.012f, 0.025f), new Vector2(0.555f, 0.16f),
@@ -218,10 +239,10 @@ public static class NightTaskReferenceUIBuilder
         SetObject(uiObject, "firewoodText", FindText(assignmentScreen.transform, "FirewoodText"));
         SetObject(uiObject, "waterText", FindText(assignmentScreen.transform, "WaterText"));
         SetObject(uiObject, "foodText", FindText(assignmentScreen.transform, "FoodText"));
+        SetObject(uiObject, "firewoodMeter", resourceMeters[0]);
+        SetObject(uiObject, "waterMeter", resourceMeters[1]);
+        SetObject(uiObject, "foodMeter", resourceMeters[2]);
         SetObject(uiObject, "taskSelectionText", taskSelectionText);
-        SetObject(uiObject, "firewoodPartyText", partyTexts[0]);
-        SetObject(uiObject, "waterPartyText", partyTexts[1]);
-        SetObject(uiObject, "foodPartyText", partyTexts[2]);
         SetArray(uiObject, "firewoodSlotTexts", slotTexts[0]);
         SetArray(uiObject, "waterSlotTexts", slotTexts[1]);
         SetArray(uiObject, "foodSlotTexts", slotTexts[2]);
@@ -231,14 +252,13 @@ public static class NightTaskReferenceUIBuilder
         SetArray(uiObject, "foodSlotContainers", slotContainers[2]);
         SetArray(uiObject, "survivorCardButtons", survivorButtons);
         SetArray(uiObject, "survivorCardNameTexts", survivorNames);
-        SetArray(uiObject, "survivorCardStatusTexts", survivorStatuses);
         SetObject(uiObject, "selNameText", selName);
         SetObject(uiObject, "selStatusText", selStatus);
-        SetObject(uiObject, "selLuckText", selLuck);
-        SetObject(uiObject, "selEscapeText", selEscape);
-        SetObject(uiObject, "selCapacityText", selCapacity);
-        SetObject(uiObject, "selFindText", selFind);
         SetObject(uiObject, "selRiskText", selRisk);
+        SetObject(uiObject, "assignmentScreenGroup", assignmentScreenGroup);
+        SetObject(uiObject, "survivorRadar", radar);
+        SetArray(uiObject, "survivorProfileValues", profileValues);
+        SetObject(uiObject, "capacityBadgeText", capacityBadgeText);
         SetObject(uiObject, "assignmentScreen", assignmentScreen);
         SetObject(uiObject, "reportScreen", reportScreen);
         SetObject(uiObject, "reportFadeGroup", reportCanvasGroup);
@@ -262,8 +282,9 @@ public static class NightTaskReferenceUIBuilder
         return root;
     }
 
-    static void CreateTopBar(Transform parent, TMP_FontAsset font, Sprite panelSprite)
+    static ResourceMeter[] CreateTopBar(Transform parent, TMP_FontAsset font, Sprite panelSprite)
     {
+        Sprite fillSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
         GameObject top = CreatePanel(parent, "TopBar", Panel,
             new Vector2(0.012f, 0.93f), new Vector2(0.988f, 0.995f), Vector2.zero, Vector2.zero, panelSprite, true);
         CreateText(top.transform, "NightText", "NIGHT 1", 26, FontStyles.Bold, Paper, TextAlignmentOptions.MidlineLeft,
@@ -272,12 +293,54 @@ public static class NightTaskReferenceUIBuilder
             new Vector2(0.17f, 0.1f), new Vector2(0.29f, 0.9f), Vector2.zero, Vector2.zero, font);
         CreateText(top.transform, "CampWarningText", "", 15, FontStyles.Bold, Hex("#F49B63"), TextAlignmentOptions.Center,
             new Vector2(0.29f, 0.1f), new Vector2(0.55f, 0.9f), Vector2.zero, Vector2.zero, font);
-        CreateText(top.transform, "FirewoodText", "◆ 3 / need 3", 18, FontStyles.Bold, Hex("#EE9A48"), TextAlignmentOptions.Center,
-            new Vector2(0.56f, 0.1f), new Vector2(0.70f, 0.9f), Vector2.zero, Vector2.zero, font);
-        CreateText(top.transform, "WaterText", "◆ 4 / need 4", 18, FontStyles.Bold, Hex("#69B9D6"), TextAlignmentOptions.Center,
-            new Vector2(0.70f, 0.1f), new Vector2(0.84f, 0.9f), Vector2.zero, Vector2.zero, font);
-        CreateText(top.transform, "FoodText", "◆ 3 / need 4", 18, FontStyles.Bold, Hex("#E76F67"), TextAlignmentOptions.Center,
-            new Vector2(0.84f, 0.1f), new Vector2(0.98f, 0.9f), Vector2.zero, Vector2.zero, font);
+        CreateText(top.transform, "FirewoodText", "Firewood 3 / need 3", 18, FontStyles.Bold, Hex("#EE9A48"), TextAlignmentOptions.Center,
+            new Vector2(0.56f, 0.36f), new Vector2(0.70f, 0.96f), Vector2.zero, Vector2.zero, font);
+        CreateText(top.transform, "WaterText", "Water 4 / need 4", 18, FontStyles.Bold, Hex("#69B9D6"), TextAlignmentOptions.Center,
+            new Vector2(0.70f, 0.36f), new Vector2(0.84f, 0.96f), Vector2.zero, Vector2.zero, font);
+        CreateText(top.transform, "FoodText", "Food 3 / need 4", 18, FontStyles.Bold, Hex("#E76F67"), TextAlignmentOptions.Center,
+            new Vector2(0.84f, 0.36f), new Vector2(0.98f, 0.96f), Vector2.zero, Vector2.zero, font);
+
+        return new[]
+        {
+            CreateResourceMeter(top.transform, "FirewoodMeter", new Vector2(0.56f, 0.08f), new Vector2(0.70f, 0.26f), Hex("#EE9A48"), panelSprite, fillSprite),
+            CreateResourceMeter(top.transform, "WaterMeter", new Vector2(0.70f, 0.08f), new Vector2(0.84f, 0.26f), Hex("#69B9D6"), panelSprite, fillSprite),
+            CreateResourceMeter(top.transform, "FoodMeter", new Vector2(0.84f, 0.08f), new Vector2(0.98f, 0.26f), Hex("#E76F67"), panelSprite, fillSprite)
+        };
+    }
+
+    static ResourceMeter CreateResourceMeter(Transform parent, string name, Vector2 min, Vector2 max, Color fillColor, Sprite panelSprite, Sprite fillSprite)
+    {
+        GameObject track = CreatePanel(parent, name, PanelDeep, min, max, Vector2.zero, Vector2.zero, panelSprite, true);
+        Outline outline = track.GetComponent<Outline>();
+        if (outline != null)
+        {
+            outline.effectColor = Moss;
+            outline.effectDistance = new Vector2(1, -1);
+        }
+
+        GameObject fillObject = CreateEmpty(track.transform, name + "Fill", Vector2.zero, Vector2.one,
+            Vector2.zero, new Vector2(-4, -4));
+        Image fillImage = fillObject.AddComponent<Image>();
+        fillImage.sprite = fillSprite;
+        fillImage.color = fillColor;
+        fillImage.type = Image.Type.Filled;
+        fillImage.fillMethod = Image.FillMethod.Horizontal;
+        fillImage.fillOrigin = (int)Image.OriginHorizontal.Left;
+        fillImage.fillAmount = 0.3f;
+        fillImage.raycastTarget = false;
+
+        GameObject markerObject = CreateEmpty(track.transform, name + "NeedMarker",
+            new Vector2(0.25f, 0f), new Vector2(0.25f, 1f), Vector2.zero, new Vector2(2f, 0f));
+        Image markerImage = markerObject.AddComponent<Image>();
+        markerImage.color = Paper;
+        markerImage.raycastTarget = false;
+
+        ResourceMeter meter = track.AddComponent<ResourceMeter>();
+        SerializedObject meterObject = new SerializedObject(meter);
+        SetObject(meterObject, "fillImage", fillImage);
+        SetObject(meterObject, "needMarker", markerObject.GetComponent<RectTransform>());
+        meterObject.ApplyModifiedPropertiesWithoutUndo();
+        return meter;
     }
 
     static GameObject CreatePanel(Transform parent, string name, Color color, Vector2 min, Vector2 max,

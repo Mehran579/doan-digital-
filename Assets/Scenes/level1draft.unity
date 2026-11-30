@@ -40516,6 +40516,7 @@ MonoBehaviour:
   outlineColor: {r: 1, g: 0.85, b: 0.1, a: 1}
   outlineThickness: 0.04
   sortingOrderOffset: -1
+  abilityUsedDialogue: {fileID: 0}
 --- !u!95 &101174180
 Animator:
   serializedVersion: 7
@@ -349332,6 +349333,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Nurse
   health: {fileID: 707015152}
   healEffectPrefab: {fileID: 1449242181322416601, guid: 052d5f6cf7d3ebc44bba49fbe653f9a8, type: 3}
+  abilityUsedDialogue: {fileID: 0}
   delayMin: 2
   delayMax: 3
   approachDistance: 0.9
@@ -1429799,6 +1429801,7 @@ MonoBehaviour:
   fadeOutDuration: 1
   lingerDuration: 3
   confirmedDangerColor: {r: 1, g: 0.12, b: 0.08, a: 1}
+  abilityUsedDialogue: {fileID: 0}
 --- !u!95 &1974404955
 Animator:
   serializedVersion: 7
@@ -1497896,6 +1497899,10 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 4308922713219123829, guid: d4a894f29b5fce848abfe2bedf9cddfd, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 9025947737262065598, guid: 6a21c270becd62344b8ccdb2a6383def, type: 3}
     - target: {fileID: 4946334856251653183, guid: d4a894f29b5fce848abfe2bedf9cddfd, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -1497980,6 +1497987,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -24
       objectReference: {fileID: 0}
+    - target: {fileID: 5728433749267559387, guid: d4a894f29b5fce848abfe2bedf9cddfd, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 9025947737262065598, guid: 6a21c270becd62344b8ccdb2a6383def, type: 3}
     - target: {fileID: 5783553809725917585, guid: d4a894f29b5fce848abfe2bedf9cddfd, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -1498264,6 +1498275,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -93.5
       objectReference: {fileID: 0}
+    - target: {fileID: 8897587783315373152, guid: d4a894f29b5fce848abfe2bedf9cddfd, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 9025947737262065598, guid: 6a21c270becd62344b8ccdb2a6383def, type: 3}
     - target: {fileID: 8992117369286022680, guid: d4a894f29b5fce848abfe2bedf9cddfd, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
