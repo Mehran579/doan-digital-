@@ -15,6 +15,8 @@ MonoBehaviour:
   objectiveID: get_an_axe
   title: Break into the Plane
   description: 
+  startDialogue: {fileID: 11400000, guid: ea4caabdeafb414faa4b3229599a0a90, type: 2}
+  completionDialogue: {fileID: 0}
   steps:
   - stepID: pick_axe
     description: Find an axe

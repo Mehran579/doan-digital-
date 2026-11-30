@@ -17,6 +17,8 @@ public class Scout : MonoBehaviour
 
     private readonly HashSet<GameObject> highlightedObjects = new();
     private float checkTimer;
+    [SerializeField] private DialogueData abilityUsedDialogue;
+    private bool abilityDialogueShown;
 
     private void Update()
     {
@@ -51,7 +53,11 @@ public class Scout : MonoBehaviour
             objectsInRange.Add(collectible);
 
             if (highlightedObjects.Add(collectible))
+            {
                 CreateOutline(collectible);
+                if (!abilityDialogueShown && collectible.transform.Find("ScoutOutline") != null)
+                    QueueAbilityDialogue();
+            }
         }
 
         highlightedObjects.RemoveWhere(obj =>
@@ -65,6 +71,19 @@ public class Scout : MonoBehaviour
             RemoveOutline(obj);
             return true;
         });
+    }
+
+    private void QueueAbilityDialogue()
+    {
+        if (abilityUsedDialogue == null)
+            abilityUsedDialogue = Resources.Load<DialogueData>("AbilityDialogues/ScoutFind");
+
+        DialogueManager dialogueManager = DialogueManager.Instance;
+        if (dialogueManager == null || abilityUsedDialogue == null)
+            return;
+
+        abilityDialogueShown = true;
+        dialogueManager.QueueDialogue(abilityUsedDialogue);
     }
 
     private void CreateOutline(GameObject collectibleObj)

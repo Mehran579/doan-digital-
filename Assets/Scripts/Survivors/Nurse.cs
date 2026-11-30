@@ -6,6 +6,8 @@ public sealed class Nurse : MonoBehaviour
 {
     [SerializeField] PlayerSurvivalHealth health;
     [SerializeField] GameObject healEffectPrefab;
+    [SerializeField] DialogueData abilityUsedDialogue;
+    bool abilityDialogueShown;
     [SerializeField, Min(0f)] float delayMin = 20f;
     [SerializeField, Min(0f)] float delayMax = 35f;
     [SerializeField, Min(0.1f)] float approachDistance = 0.9f;
@@ -112,7 +114,8 @@ public sealed class Nurse : MonoBehaviour
         bool reachedPatient = health != null && health.IsPoisoned && patient != null && patient.gameObject.activeInHierarchy &&
                               companionAgent != null && companionAgent.gameObject.activeInHierarchy &&
                               Vector2.Distance(companionAgent.Position, patient.position) <= healDistance;
-        if (reachedPatient && health.CompleteNurseTreatment())
+        bool treatmentCompleted = reachedPatient && health.CompleteNurseTreatment();
+        if (treatmentCompleted)
         {
             if (healEffectPrefab != null)
             {
@@ -124,7 +127,25 @@ public sealed class Nurse : MonoBehaviour
 
         if (companionAgent != null)
             companionAgent.SetExternallyControlled(false);
+        if (treatmentCompleted)
+            QueueAbilityDialogue();
         treatmentRoutine = null;
+    }
+
+    void QueueAbilityDialogue()
+    {
+        if (abilityDialogueShown)
+            return;
+
+        if (abilityUsedDialogue == null)
+            abilityUsedDialogue = Resources.Load<DialogueData>("AbilityDialogues/NurseTreatment");
+
+        DialogueManager dialogueManager = DialogueManager.Instance;
+        if (dialogueManager == null || abilityUsedDialogue == null)
+            return;
+
+        abilityDialogueShown = true;
+        dialogueManager.QueueDialogue(abilityUsedDialogue);
     }
 
     void CancelTreatment()

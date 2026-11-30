@@ -27,6 +27,13 @@ public class DialogueManager : MonoBehaviour
     public float typeSpeed = 0.03f;
     public InputAction advance;
     Queue<DialogueLine> lines = new Queue<DialogueLine>();
+    readonly Queue<QueuedDialogue> queuedDialogues = new Queue<QueuedDialogue>();
+
+    sealed class QueuedDialogue
+    {
+        public DialogueData data;
+        public System.Action callback;
+    }
     Coroutine typing;
     string currentFullText;
     bool isTyping;
@@ -246,7 +253,13 @@ public class DialogueManager : MonoBehaviour
 
     void Update()
     {
-        if (!IsActive || Time.frameCount == startFrame) return;
+        if (!IsActive)
+        {
+            TryStartQueuedDialogue();
+            return;
+        }
+
+        if (Time.frameCount == startFrame) return;
 
         if (AdvancePressedThisFrame())
         {
@@ -278,6 +291,21 @@ public class DialogueManager : MonoBehaviour
     }
 
     System.Action onComplete;
+
+    public void QueueDialogue(DialogueData data, System.Action callback = null)
+    {
+        if (data == null || data.lines == null || data.lines.Length == 0) return;
+        queuedDialogues.Enqueue(new QueuedDialogue { data = data, callback = callback });
+        TryStartQueuedDialogue();
+    }
+
+    void TryStartQueuedDialogue()
+    {
+        if (IsActive || queuedDialogues.Count == 0) return;
+        QueuedDialogue next = queuedDialogues.Dequeue();
+        StartDialogue(next.data, next.callback);
+    }
+
     public void StartDialogue(DialogueData data, System.Action callback = null)
     {
         if (dialoguePanel == null)
@@ -376,7 +404,10 @@ public class DialogueManager : MonoBehaviour
         dialoguePanel.SetActive(false);
         //AudioManager.Play(SFX.DialogueClose);
         OnDialogueEnded?.Invoke();
-        onComplete?.Invoke();
+        System.Action completed = onComplete;
+        onComplete = null;
+        completed?.Invoke();
+        TryStartQueuedDialogue();
     }
 
     // Closes the panel immediately WITHOUT running the pending callback.
@@ -395,6 +426,7 @@ public class DialogueManager : MonoBehaviour
 
     void OnDestroy()
     {
+        queuedDialogues.Clear();
         if (dialogueCanvasInstance != null)
             Destroy(dialogueCanvasInstance);
     }

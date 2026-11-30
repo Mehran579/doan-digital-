@@ -86,6 +86,7 @@ public sealed class WolfFightTrigger : MonoBehaviour
     float pendingBlockInputGrace;
     bool hasStarted;
     bool strongGuyBlockedCurrentAttack;
+    bool strongGuyUsedAbility;
 
     static readonly Color UpcomingKeyColor = new(1f, 1f, 1f, 0.55f);
 
@@ -313,6 +314,7 @@ public sealed class WolfFightTrigger : MonoBehaviour
         Debug.Log($"[WolfFight] Strong Guy is blocking at {strongGuyBlocker.transform.position}; wolf will stop at {blockPoint}.", this);
         yield return HopWolf(wolf, wolf.transform.position, blockPoint, wolfLungeDuration, wolfJumpHeight * 0.35f);
         strongGuyBlockedCurrentAttack = true;
+        strongGuyUsedAbility = true;
         Debug.Log("[WolfFight] Block succeeded: wolf reached Strong Guy contact point; player takes no damage.", this);
         StartCameraShake(cameraShakeDuration * 0.55f, cameraShakeMagnitude * 0.8f);
         yield return strongGuyBlocker.FlashImpact();
@@ -894,6 +896,14 @@ blockInstructionRoot.transform.SetAsLastSibling();
         {
             nightCycle.EndCriticalGameplaySequence();
             nightTransitionBlocked = false;
+        }
+
+        if (strongGuyUsedAbility && (playerHealth == null || playerHealth.CurrentHealth > 0))
+        {
+            DialogueData abilityDialogue = Resources.Load<DialogueData>("AbilityDialogues/StrongGuyBlock");
+            if (abilityDialogue != null && DialogueManager.Instance != null)
+                DialogueManager.Instance.QueueDialogue(abilityDialogue);
+            strongGuyUsedAbility = false;
         }
 
         fightRoutine = null;

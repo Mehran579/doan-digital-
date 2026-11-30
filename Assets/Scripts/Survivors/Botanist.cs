@@ -30,10 +30,13 @@ public class BushDetector : MonoBehaviour
     private HashSet<Vector3Int> confirmedDangerousBushes = new();
 
     private float timer;
+    [SerializeField] private DialogueData abilityUsedDialogue;
+    private bool abilityDialogueShown;
 
     void Start()
     {
-        revealedBushTilemap.ClearAllTiles();
+        if (revealedBushTilemap != null)
+            revealedBushTilemap.ClearAllTiles();
     }
 
     void Update()
@@ -51,6 +54,9 @@ public class BushDetector : MonoBehaviour
 
     void DetectBushes()
     {
+        if (poisonousBushTilemap == null || revealedBushTilemap == null)
+            return;
+
         Vector3 position = transform.position;
 
         Vector3Int min = poisonousBushTilemap.WorldToCell(
@@ -90,11 +96,28 @@ public class BushDetector : MonoBehaviour
                         alpha = 0f,
                         lastSeen = Time.time
                     });
+                    QueueAbilityDialogue();
                 }
 
                 bushes[cell].lastSeen = Time.time;
             }
         }
+    }
+
+    void QueueAbilityDialogue()
+    {
+        if (abilityDialogueShown)
+            return;
+
+        if (abilityUsedDialogue == null)
+            abilityUsedDialogue = Resources.Load<DialogueData>("AbilityDialogues/BotanistWarning");
+
+        DialogueManager dialogueManager = DialogueManager.Instance;
+        if (dialogueManager == null || abilityUsedDialogue == null)
+            return;
+
+        abilityDialogueShown = true;
+        dialogueManager.QueueDialogue(abilityUsedDialogue);
     }
 
     public void MarkPoisonousBush(Vector3Int cell)
