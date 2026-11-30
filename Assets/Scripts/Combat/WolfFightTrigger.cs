@@ -1,5 +1,7 @@
 using System.Collections;
 using UnityEngine;
+using TMPro;
+using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
 /// <summary>Runs a timed block and key-combo encounter when the player enters the wolf trigger.</summary>
@@ -26,16 +28,16 @@ public sealed class WolfFightTrigger : MonoBehaviour
     [SerializeField, Min(0)] int damagePerHit = 8;
 
     [Header("Block timing")]
-    [SerializeField, Min(0.2f)] float blockWindowDuration = 0.9f;
-    [SerializeField, Range(0.08f, 0.4f)] float greenZoneWidth = 0.2f;
+    [SerializeField, Min(0.2f)] float blockWindowDuration = 1.2f;
+    [SerializeField, Range(0.08f, 0.4f)] float greenZoneWidth = 0.4f;
 
     [Header("Counterattack combo")]
     [SerializeField, Min(1)] int comboLength = 5;
-    [SerializeField, Min(0.5f)] float comboTimeLimit = 2.6f;
+    [SerializeField, Min(0.5f)] float comboTimeLimit = 3.2f;
     [SerializeField, Min(0f)] float comboRetryPause = 0.75f;
     [SerializeField, Min(0f)] float comboRetrySliderInputGrace = 0.3f;
-    [SerializeField, Min(0.1f)] float promptSpacing = 0.48f;
-    [SerializeField, Min(0.1f)] float promptWorldSize = 0.38f;
+    [SerializeField, Min(0.1f)] float promptSpacing = 0.9f;
+    [SerializeField, Min(0.1f)] float promptWorldSize = 0.72f;
     [SerializeField] float promptHeadOffset = 0.65f;
     [SerializeField] float timerBarOffset = 0.22f;
     [SerializeField] int fightSortingOrder = 120;
@@ -72,6 +74,8 @@ public sealed class WolfFightTrigger : MonoBehaviour
     SpriteRenderer timerFill;
     SpriteRenderer blockBackground;
     SpriteRenderer blockGreenZone;
+
+    GameObject blockInstructionRoot;
     SpriteRenderer blockSlider;
     Sprite runtimePixelSprite;
     GameObject[] activeWolves;
@@ -547,7 +551,7 @@ public sealed class WolfFightTrigger : MonoBehaviour
         blockGreenCenter = Random.Range(-0.42f, 0.42f);
         float greenHalfWidth = greenZoneWidth * 0.5f;
         blockGreenZone.transform.localPosition = new Vector3(blockGreenCenter, 0f, -0.02f);
-        blockGreenZone.transform.localScale = new Vector3(greenZoneWidth, 0.1f, 1f);
+        blockGreenZone.transform.localScale = new Vector3(greenZoneWidth, 0.4f, 1f);
 
         bool blocked = false;
         bool movingRightToLeft = true;
@@ -557,8 +561,8 @@ public sealed class WolfFightTrigger : MonoBehaviour
             UpdatePromptRootPosition();
             float t = Mathf.Clamp01(elapsed / blockWindowDuration);
             float sliderX = movingRightToLeft
-                ? Mathf.Lerp(0.72f, -0.72f, t)
-                : Mathf.Lerp(-0.72f, 0.72f, t);
+                ? Mathf.Lerp(1.95f, -1.95f, t)
+                : Mathf.Lerp(-1.95f, 1.95f, t);
             blockSlider.transform.localPosition = new Vector3(sliderX, 0f, -0.03f);
 
             if (inputGrace <= 0f && TryReadStopInput())
@@ -645,17 +649,68 @@ public sealed class WolfFightTrigger : MonoBehaviour
         }
 
         runtimePixelSprite = CreateWhitePixelSprite();
-        timerBackground = CreateBar("Combo Timer Background", promptRoot.transform, new Color(0.08f, 0.1f, 0.08f, 0.95f), fightSortingOrder - 1);
-        timerBackground.transform.localScale = new Vector3(1.5f, 0.09f, 1f);
-        timerFill = CreateBar("Combo Timer", promptRoot.transform, new Color(0.92f, 0.76f, 0.27f, 1f), fightSortingOrder);
-        blockBackground = CreateBar("Block Timing Bar", promptRoot.transform, new Color(0.06f, 0.08f, 0.07f, 0.98f), fightSortingOrder - 1);
-        blockBackground.transform.localScale = new Vector3(1.5f, 0.13f, 1f);
-        blockGreenZone = CreateBar("Safe Block Zone", promptRoot.transform, new Color(0.12f, 0.95f, 0.32f, 1f), fightSortingOrder);
+        timerBackground = CreateBar("Combo Timer Background", promptRoot.transform, new Color(0.08f, 0.1f, 0.08f, 0.98f), fightSortingOrder - 1);
+        timerBackground.transform.localScale = new Vector3(3.6f, 0.26f, 1f);
+        timerFill = CreateBar("Combo Timer", promptRoot.transform, new Color(0.98f, 0.79f, 0.24f, 1f), fightSortingOrder);
+        blockBackground = CreateBar("Block Timing Bar", promptRoot.transform, new Color(0.04f, 0.06f, 0.05f, 0.99f), fightSortingOrder - 1);
+        blockBackground.transform.localScale = new Vector3(4.2f, 0.5f, 1f);
+        blockGreenZone = CreateBar("Safe Block Zone", promptRoot.transform, new Color(0.1f, 1f, 0.28f, 1f), fightSortingOrder);
         blockSlider = CreateBar("Block Timing Slider", promptRoot.transform, Color.white, fightSortingOrder + 1);
-        blockSlider.transform.localScale = new Vector3(0.055f, 0.2f, 1f);
+        blockSlider.transform.localScale = new Vector3(0.18f, 0.7f, 1f);
+        CreateBlockInstruction();
         SetBlockBarVisible(false);
         ShowComboPrompts(false);
     }
+
+    void CreateBlockInstruction()
+    {
+        Canvas canvas = FindFirstObjectByType<Canvas>();
+        if (canvas == null)
+        {
+            Debug.LogWarning("[WolfFight] No Canvas found; the block QTE instruction cannot be shown.", this);
+            return;
+        }
+
+        blockInstructionRoot = new GameObject("Wolf QTE Instruction", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        blockInstructionRoot.transform.SetParent(canvas.transform, false);
+        
+        Canvas instructionCanvas = blockInstructionRoot.AddComponent<Canvas>();
+        instructionCanvas.overrideSorting = true;
+        instructionCanvas.sortingOrder = 100;
+blockInstructionRoot.transform.SetAsLastSibling();
+
+        RectTransform panelRect = (RectTransform)blockInstructionRoot.transform;
+        panelRect.anchorMin = new Vector2(0.5f, 1f);
+        panelRect.anchorMax = new Vector2(0.5f, 1f);
+        panelRect.pivot = new Vector2(0.5f, 1f);
+        panelRect.anchoredPosition = new Vector2(0f, -165f);
+        panelRect.sizeDelta = new Vector2(1120f, 76f);
+
+        Image panel = blockInstructionRoot.GetComponent<Image>();
+        panel.color = new Color(0.025f, 0.035f, 0.045f, 0.92f);
+        panel.raycastTarget = false;
+
+        GameObject labelObject = new GameObject("Instruction Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+        labelObject.transform.SetParent(blockInstructionRoot.transform, false);
+        RectTransform labelRect = (RectTransform)labelObject.transform;
+        labelRect.anchorMin = Vector2.zero;
+        labelRect.anchorMax = Vector2.one;
+        labelRect.offsetMin = new Vector2(14f, 4f);
+        labelRect.offsetMax = new Vector2(-14f, -4f);
+
+        TextMeshProUGUI label = labelObject.GetComponent<TextMeshProUGUI>();
+        label.text = "LEFT CLICK OR W / A / S / D: STOP IN THE GREEN ZONE";
+        label.fontSize = 30f;
+        label.fontStyle = FontStyles.Bold;
+        label.alignment = TextAlignmentOptions.Center;
+        label.color = Color.white;
+        label.outlineColor = Color.black;
+        label.outlineWidth = 0.22f;
+        label.raycastTarget = false;
+
+        blockInstructionRoot.SetActive(false);
+    }
+
 
     SpriteRenderer CreateBar(string objectName, Transform parent, Color color, int sortingOrder)
     {
@@ -742,8 +797,8 @@ public sealed class WolfFightTrigger : MonoBehaviour
             return;
         ratio = Mathf.Clamp01(ratio);
         timerFill.enabled = true;
-        timerFill.transform.localScale = new Vector3(1.48f * ratio, 0.07f, 1f);
-        timerFill.transform.localPosition = new Vector3(-0.74f + 0.74f * ratio, -timerBarOffset, -0.01f);
+        timerFill.transform.localScale = new Vector3(3.52f * ratio, 0.2f, 1f);
+        timerFill.transform.localPosition = new Vector3(-1.76f + 1.76f * ratio, -timerBarOffset, -0.01f);
     }
 
     void ShowComboPrompts(bool visible)
@@ -764,6 +819,7 @@ public sealed class WolfFightTrigger : MonoBehaviour
         if (blockBackground != null) blockBackground.enabled = visible;
         if (blockGreenZone != null) blockGreenZone.enabled = visible;
         if (blockSlider != null) blockSlider.enabled = visible;
+        if (blockInstructionRoot != null) blockInstructionRoot.SetActive(visible);
     }
 
     void ApplyWolfDamage(GameObject attackingWolf)
@@ -818,6 +874,8 @@ public sealed class WolfFightTrigger : MonoBehaviour
         }
         if (promptRoot != null)
             Destroy(promptRoot);
+        if (blockInstructionRoot != null)
+            Destroy(blockInstructionRoot);
         if (runtimePixelSprite != null)
         {
             Texture2D texture = runtimePixelSprite.texture;

@@ -15,12 +15,12 @@ public sealed class PlayerSurvivalHealth : MonoBehaviour
     [SerializeField] Tilemap poisonousBushTilemap;
     [SerializeField] Transform survivorsRoot;
     [SerializeField] BushDetector bushDetector;
-    [SerializeField, Min(1f)] float poisonDuration = 60f;
-    [SerializeField, Min(0.1f)] float poisonDamageInterval = 7f;
+    [SerializeField, Min(1f)] float poisonDuration = 45f;
+    [SerializeField, Min(0.1f)] float poisonDamageInterval = 5f;
     [SerializeField, Min(1)] int poisonDamage = 1;
-    [SerializeField, Range(0.05f, 1f)] float poisonedSpeedMultiplier = 0.5f;
+    [SerializeField, Range(0.05f, 1f)] float poisonedSpeedMultiplier = 0.65f;
 
-    [SerializeField, Min(0.1f)] float healthRegenerationDuration = 60f;
+    [SerializeField, Min(0.1f)] float healthRegenerationDuration = 45f;
     [SerializeField, Min(0.1f)] float healthRegenerationInterval = 3f;
     [SerializeField, Min(0.1f)] float healthFlashDuration = 0.45f;
 
