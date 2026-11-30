@@ -33,7 +33,21 @@ MonoBehaviour:
     newSpeakerPortrait: {fileID: 0}
     speaker: Tutorial Guy
     portrait: {fileID: -2532280792114013211, guid: a97bebd0c8929984894da07466250399, type: 3}
-    text: Cards still at camp are available. Click one to see their profile: Luck and Escape, resource find chances around the pentagon, risk for their current assignment, and how many items they can carry.
+    text: Cards still at camp are available. Click one to inspect them. Their card moves into its task slot when assigned and disappears from camp.
+  - speakerMode: 0
+    existingSpeakerKey: Tutorial Guy
+    newSpeakerName:
+    newSpeakerPortrait: {fileID: 0}
+    speaker: Tutorial Guy
+    portrait: {fileID: -2532280792114013211, guid: a97bebd0c8929984894da07466250399, type: 3}
+    text: Read the pentagon by its labels. Firewood, Water, and Food show this survivor's chance of finding each resource; the farther the shape reaches toward a label, the higher that chance.
+  - speakerMode: 0
+    existingSpeakerKey: Tutorial Guy
+    newSpeakerName:
+    newSpeakerPortrait: {fileID: 0}
+    speaker: Tutorial Guy
+    portrait: {fileID: -2532280792114013211, guid: a97bebd0c8929984894da07466250399, type: 3}
+    text: Escape is a fixed stat that helps determine whether they can get away from danger and return alive. Luck is a random modifier rolled each day, so today's value can change tomorrow. Risk estimates their assignment, and the badge shows how many items they can carry.
   - speakerMode: 0
     existingSpeakerKey: Tutorial Guy
     newSpeakerName:
