@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f39af6cb2134f16a3b7e8b9c6940c21, type: 3}
+  m_Name: DialogueSpeakerLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSpeakerLibrary
+  speakers:
+  - speakerName: Player
+    portrait: {fileID: 8987311824362823923, guid: 082c9425b183cd84c943d287155920dc, type: 3}
+  - speakerName: Botanist
+    portrait: {fileID: 6295006449694853504, guid: 64a038ad15e203d408f29fff82d10e3a, type: 3}
+  - speakerName: Scout
+    portrait: {fileID: -8900626737650865320, guid: 62b4779ee1eae0740bb7c0edfb7a92e4, type: 3}
+  - speakerName: Strong Guy
+    portrait: {fileID: -9133622264303425739, guid: c518b76334941ae4baae4a8cfabbda62, type: 3}
+  - speakerName: Detective
+    portrait: {fileID: -4932052846150294038, guid: a2748aa62abe03b4fb210202b9b88b6f, type: 3}
+  - speakerName: Tutorial Guy
+    portrait: {fileID: -2532280792114013211, guid: a97bebd0c8929984894da07466250399, type: 3}
+  - speakerName: Nurse
+    portrait: {fileID: -1194516295878755238, guid: 8850bca971715ab4bb68e72bb3294f7b, type: 3}

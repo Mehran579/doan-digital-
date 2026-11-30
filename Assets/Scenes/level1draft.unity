@@ -16515,6 +16515,7 @@ MonoBehaviour:
   Destination: {fileID: 1919642961}
   fadeDuration: 0.5
   nextCameraSize: 15
+  companionSpawnRadius: 0.75
 --- !u!1 &44214427
 GameObject:
   m_ObjectHideFlags: 0
@@ -40416,6 +40417,7 @@ GameObject:
   - component: {fileID: 101174177}
   - component: {fileID: 101174178}
   - component: {fileID: 101174179}
+  - component: {fileID: 101174180}
   m_Layer: 0
   m_Name: scout
   m_TagString: Untagged
@@ -40487,7 +40489,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -3630009952496323914, guid: 77fbeef417180084aafd77ede8577a08, type: 3}
+  m_Sprite: {fileID: -2250644865454651629, guid: 6bbc9c4c585a6184dab9ea97b58535e3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -40509,11 +40511,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed5581b29429ce54aac0138a068ef100, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scout
-  detectionRadius: 8
+  detectionRadius: 18.96
   checkInterval: 0.25
   outlineColor: {r: 1, g: 0.85, b: 0.1, a: 1}
   outlineThickness: 0.04
   sortingOrderOffset: -1
+--- !u!95 &101174180
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 101174176}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: c5d4449c6ee094e4391335f6dbccd97d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &101391953
 GameObject:
   m_ObjectHideFlags: 0
@@ -191833,6 +191857,7 @@ GameObject:
   - component: {fileID: 492889773}
   - component: {fileID: 492889774}
   - component: {fileID: 707015150}
+  - component: {fileID: 707015153}
   m_Layer: 0
   m_Name: detective
   m_TagString: Untagged
@@ -191904,8 +191929,8 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 2521075473061258864, guid: 1fe01db883554594b9c9a7e2f55124c9, type: 3}
-  m_Color: {r: 0, g: 0.9322505, b: 1, a: 1}
+  m_Sprite: {fileID: -9066253422956078408, guid: 29ff65bcf728b4a4fa79942720f41920, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -211943,6 +211968,7 @@ MonoBehaviour:
   Destination: {fileID: 248200188}
   fadeDuration: 0.5
   nextCameraSize: 15
+  companionSpawnRadius: 0.75
 --- !u!1 &540710779
 GameObject:
   m_ObjectHideFlags: 0
@@ -257581,6 +257607,7 @@ GameObject:
   - component: {fileID: 665809080}
   - component: {fileID: 665809081}
   - component: {fileID: 665809082}
+  - component: {fileID: 665809083}
   m_Layer: 0
   m_Name: strong guy
   m_TagString: Untagged
@@ -257652,7 +257679,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 4630565750896911454, guid: 981f37de70fe6d549a334dc81e90295c, type: 3}
+  m_Sprite: {fileID: -5467931100993634911, guid: 28c514ba19178e24e8fc55c4ee488ee5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -257679,6 +257706,28 @@ MonoBehaviour:
   outsideGroupClearance: 0.8
   blockSortingLayer: UI
   blockSortingOrder: 101
+--- !u!95 &665809083
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 665809079}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a6a2692e7cc4a5744a1b3694d64f2935, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &665827402
 GameObject:
   m_ObjectHideFlags: 0
@@ -275080,8 +275129,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42cb0badc2374d738440eef4c0aa7621, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Level1NightCycle
-  minExplorationSeconds: 180
-  maxExplorationSeconds: 180
+  minExplorationSeconds: 10
+  maxExplorationSeconds: 10
   countdownText: {fileID: 700000003}
   assigner: {fileID: 1666587861}
 --- !u!114 &707015150
@@ -275153,6 +275202,28 @@ MonoBehaviour:
   healthFlashDuration: 0.45
   healthBarSize: {x: 260, y: 22}
   healthBarOffset: {x: 0, y: 24}
+--- !u!95 &707015153
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492889772}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 68598c67d5e187c469fbef0cabb8f7f7, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &707235912
 GameObject:
   m_ObjectHideFlags: 0
@@ -276979,6 +277050,7 @@ MonoBehaviour:
   Destination: {fileID: 2101857553}
   fadeDuration: 0.5
   nextCameraSize: 15
+  companionSpawnRadius: 0.75
 --- !u!1 &710078215
 GameObject:
   m_ObjectHideFlags: 0
@@ -304656,6 +304728,7 @@ GameObject:
   - component: {fileID: 707015151}
   - component: {fileID: 707015152}
   - component: {fileID: 2000000101}
+  - component: {fileID: 2000000102}
   m_Layer: 0
   m_Name: player
   m_TagString: Player
@@ -304753,7 +304826,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2457649386789987325, guid: 07450ca6518c86e40ba724ca8b04655c, type: 3}
+  m_Sprite: {fileID: -8607323433403963419, guid: 51a926e2294ebf84ba7a6676fb7e7083, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -304817,7 +304890,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.76, y: 1}
+    oldSize: {x: 0.75, y: 1.09375}
     newSize: {x: 0.76, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -360518,6 +360591,7 @@ MonoBehaviour:
   Destination: {fileID: 365583791}
   fadeDuration: 0.5
   nextCameraSize: 10
+  companionSpawnRadius: 0.75
 --- !u!1 &930105590
 GameObject:
   m_ObjectHideFlags: 0
@@ -363966,6 +364040,7 @@ MonoBehaviour:
   Destination: {fileID: 542690016}
   fadeDuration: 0.5
   nextCameraSize: 15
+  companionSpawnRadius: 0.75
 --- !u!4 &938869610
 Transform:
   m_ObjectHideFlags: 0
@@ -417464,7 +417539,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1073864719}
   - component: {fileID: 1073864721}
-  - component: {fileID: 1073864720}
+  - component: {fileID: 1073864722}
   m_Layer: 0
   m_Name: TUTORIAL GUY
   m_TagString: Untagged
@@ -417487,23 +417562,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 900000001}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1073864720
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1073864718}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed5581b29429ce54aac0138a068ef100, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Scout
-  detectionRadius: 8
-  checkInterval: 0.25
-  outlineColor: {r: 1, g: 0.85, b: 0.1, a: 1}
-  outlineThickness: 0.04
-  sortingOrderOffset: -1
 --- !u!212 &1073864721
 SpriteRenderer:
   serializedVersion: 2
@@ -417553,8 +417611,8 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -3630009952496323914, guid: 77fbeef417180084aafd77ede8577a08, type: 3}
-  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_Sprite: {fileID: 8541950484888104941, guid: c833dddf4ab56084f896e042c4d95372, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -417563,6 +417621,28 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &1073864722
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1073864718}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b8cdf3bc1b778b04ea326ae75b9049c6, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1073877485
 GameObject:
   m_ObjectHideFlags: 0
@@ -929200,6 +929280,7 @@ MonoBehaviour:
   Destination: {fileID: 882849066}
   fadeDuration: 0.5
   nextCameraSize: 10
+  companionSpawnRadius: 0.75
 --- !u!1 &1178493949
 GameObject:
   m_ObjectHideFlags: 0
@@ -1085405,6 +1085486,7 @@ GameObject:
   - component: {fileID: 1582191130}
   - component: {fileID: 1582191131}
   - component: {fileID: 900000003}
+  - component: {fileID: 1582191132}
   m_Layer: 0
   m_Name: nurse
   m_TagString: Untagged
@@ -1085476,7 +1085558,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 2521075473061258864, guid: 1fe01db883554594b9c9a7e2f55124c9, type: 3}
+  m_Sprite: {fileID: 1839011543773400363, guid: f3ab2d0106900e24e855050772a77664, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1085486,6 +1085568,28 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &1582191132
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1582191129}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b776600790f00974991ea8ccc9e098b5, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1582840540
 GameObject:
   m_ObjectHideFlags: 0
@@ -1164359,6 +1164463,7 @@ MonoBehaviour:
   Destination: {fileID: 1761955132}
   fadeDuration: 0.5
   nextCameraSize: 10
+  companionSpawnRadius: 0.75
 --- !u!1 &1796359760
 GameObject:
   m_ObjectHideFlags: 0
@@ -1429571,6 +1429676,7 @@ GameObject:
   - component: {fileID: 1974404952}
   - component: {fileID: 1974404953}
   - component: {fileID: 1974404954}
+  - component: {fileID: 1974404955}
   m_Layer: 0
   m_Name: botanist
   m_TagString: Untagged
@@ -1429642,7 +1429748,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 2992828866448378931, guid: e49c439cd9c629748afd67bd22447403, type: 3}
+  m_Sprite: {fileID: -2663946736548834581, guid: b0a897b2e101af04388112eff80e8e7f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1429666,13 +1429772,35 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Botnaist
   poisonousBushTilemap: {fileID: 1306631932}
   revealedBushTilemap: {fileID: 2136246134}
-  detectionRadius: 7.2
+  detectionRadius: 13
   checkInterval: 0.25
   revealedColor: {r: 0.65, g: 0.3, b: 0.85, a: 1}
   fadeInDuration: 0.5
   fadeOutDuration: 1
   lingerDuration: 3
   confirmedDangerColor: {r: 1, g: 0.12, b: 0.08, a: 1}
+--- !u!95 &1974404955
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1974404951}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 0069504fbae9fc247b73952acc4532a8, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1974415433
 GameObject:
   m_ObjectHideFlags: 0
@@ -1440143,7 +1440271,7 @@ MonoBehaviour:
   portraitImage: {fileID: 0}
   typeSpeed: 0.03
   advance:
-    m_Name: 
+    m_Name: Advance
     m_Type: 0
     m_ExpectedControlType: 
     m_Id: 6eea4aee-c870-4ace-9f14-fbc8f70b0437
@@ -1440156,6 +1440284,28 @@ MonoBehaviour:
   hintDelay: 0.4
   hintMinAlpha: 0.3
   hintMaxAlpha: 0.65
+--- !u!95 &2000000102
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 778015140}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9b59ad8a3ab5c434ca2d45495b25c21f, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2000162904
 GameObject:
   m_ObjectHideFlags: 0
@@ -1456506,6 +1456656,7 @@ MonoBehaviour:
   Destination: {fileID: 353282921}
   fadeDuration: 0.5
   nextCameraSize: 10
+  companionSpawnRadius: 0.75
 --- !u!1 &2047839216
 GameObject:
   m_ObjectHideFlags: 0
@@ -1497603,7 +1497754,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2426459197768231892, guid: d4a894f29b5fce848abfe2bedf9cddfd, type: 3}
       propertyPath: m_AdditionalShaderChannelsFlag
-      value: 25
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2442963039578043411, guid: d4a894f29b5fce848abfe2bedf9cddfd, type: 3}
       propertyPath: m_AnchorMax.x

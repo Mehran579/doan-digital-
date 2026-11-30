@@ -13,7 +13,10 @@ MonoBehaviour:
   m_Name: Plane_After_Axe
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
-  - speaker: Leader
-    portrait: {fileID: 0}
+  - speakerMode: 0
+    existingSpeakerKey: Player
+    newSpeakerName: Leader
+    newSpeakerPortrait: {fileID: 0}
+    speaker: Player
+    portrait: {fileID: 8987311824362823923, guid: 082c9425b183cd84c943d287155920dc, type: 3}
     text: Good, now we can get the stuff we need to proceed.
-

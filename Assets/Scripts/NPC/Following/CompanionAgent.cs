@@ -9,6 +9,8 @@ public class CompanionAgent : MonoBehaviour
     [SerializeField] float destinationThreshold = 0.35f;
 
     NavMeshAgent agent;
+    Animator animator;
+    SpriteRenderer spriteRenderer;
     float defaultMoveSpeed;
     Vector3 lastDestination;
     bool hasDestination;
@@ -73,6 +75,8 @@ public class CompanionAgent : MonoBehaviour
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
         defaultMoveSpeed = moveSpeed;
 
         agent.updateRotation = false;
@@ -86,6 +90,28 @@ public class CompanionAgent : MonoBehaviour
             ObstacleAvoidanceType.HighQualityObstacleAvoidance;
 
         agent.avoidancePriority = Random.Range(30, 70);
+    }
+
+    void Update()
+    {
+        UpdateMovementAnimation(agent != null && agent.enabled ? agent.velocity : Vector3.zero);
+    }
+
+    void UpdateMovementAnimation(Vector3 velocity)
+    {
+        if (animator == null)
+            return;
+
+        bool movingSideways = Mathf.Abs(velocity.x) > 0.01f && Mathf.Abs(velocity.x) >= Mathf.Abs(velocity.y);
+        bool movingUp = velocity.y > 0.01f && Mathf.Abs(velocity.y) > Mathf.Abs(velocity.x);
+        bool movingDown = velocity.y < -0.01f && Mathf.Abs(velocity.y) >= Mathf.Abs(velocity.x);
+
+        if (spriteRenderer != null && movingSideways)
+            spriteRenderer.flipX = velocity.x < 0f;
+
+        animator.SetBool("walk", movingSideways);
+        animator.SetBool("walk up", movingUp);
+        animator.SetBool("walk down", movingDown);
     }
 
     public bool InitializeOnNavMesh()

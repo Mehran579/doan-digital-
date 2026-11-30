@@ -15,6 +15,7 @@ public class Level1NightCycle : MonoBehaviour
     GameObject nightCanvas;
 
     int criticalGameplaySequenceCount;
+    bool dialogueActive;
     PlayerSurvivalHealth playerHealth;
 
     void Start()
@@ -36,6 +37,9 @@ public class Level1NightCycle : MonoBehaviour
         nightCanvas = assigner.gameObject;
         playerHealth = FindFirstObjectByType<PlayerSurvivalHealth>();
         assigner.OnResumeExploration += ResumeExploration;
+        DialogueManager.OnDialogueStarted += PauseNightTimerForDialogue;
+        DialogueManager.OnDialogueEnded += ResumeNightTimerAfterDialogue;
+        dialogueActive = DialogueManager.Instance != null && DialogueManager.Instance.IsActive;
         nightCanvas.SetActive(false);
         SetCountdownVisible(true);
         StartCoroutine(ExplorationTimer());
@@ -51,6 +55,16 @@ public class Level1NightCycle : MonoBehaviour
         criticalGameplaySequenceCount = Mathf.Max(0, criticalGameplaySequenceCount - 1);
     }
 
+    void PauseNightTimerForDialogue()
+    {
+        dialogueActive = true;
+    }
+
+    void ResumeNightTimerAfterDialogue()
+    {
+        dialogueActive = false;
+    }
+
 
     IEnumerator ExplorationTimer()
     {
@@ -58,7 +72,7 @@ public class Level1NightCycle : MonoBehaviour
         float remaining = seconds;
         while (remaining > 0f)
         {
-            if (criticalGameplaySequenceCount == 0)
+            if (criticalGameplaySequenceCount == 0 && !dialogueActive)
                 remaining = Mathf.Max(0f, remaining - Time.deltaTime);
 
             UpdateCountdown(remaining);
@@ -67,7 +81,7 @@ public class Level1NightCycle : MonoBehaviour
 
         // If the timer expires during a mini-game or QTE, wait until the whole
         // sequence has finished before starting the night transition.
-        while (criticalGameplaySequenceCount > 0)
+        while (criticalGameplaySequenceCount > 0 || dialogueActive)
             yield return null;
 
         UpdateCountdown(0f);
@@ -108,5 +122,7 @@ public class Level1NightCycle : MonoBehaviour
     {
         Time.timeScale = 1f;
         if (assigner != null) assigner.OnResumeExploration -= ResumeExploration;
+        DialogueManager.OnDialogueStarted -= PauseNightTimerForDialogue;
+        DialogueManager.OnDialogueEnded -= ResumeNightTimerAfterDialogue;
     }
 }

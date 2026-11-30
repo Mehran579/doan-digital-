@@ -13,29 +13,61 @@ MonoBehaviour:
   m_Name: CrashIntroduction
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
-  - speaker: Leader
-    portrait: {fileID: 0}
+  - speakerMode: 0
+    existingSpeakerKey: Player
+    newSpeakerName: Leader
+    newSpeakerPortrait: {fileID: 0}
+    speaker: Player
+    portrait: {fileID: 8987311824362823923, guid: 082c9425b183cd84c943d287155920dc, type: 3}
     text: yo is this haven
-  - speaker: Nurse
-    portrait: {fileID: 0}
+  - speakerMode: 0
+    existingSpeakerKey: Nurse
+    newSpeakerName: 
+    newSpeakerPortrait: {fileID: 0}
+    speaker: Nurse
+    portrait: {fileID: -1194516295878755238, guid: 8850bca971715ab4bb68e72bb3294f7b, type: 3}
     text: doesn't seem so
-  - speaker: Botanist
-    portrait: {fileID: 0}
+  - speakerMode: 0
+    existingSpeakerKey: Botanist
+    newSpeakerName: 
+    newSpeakerPortrait: {fileID: 0}
+    speaker: Botanist
+    portrait: {fileID: 6295006449694853504, guid: 64a038ad15e203d408f29fff82d10e3a, type: 3}
     text: we should look for a way to get help
-  - speaker: Scout
-    portrait: {fileID: 0}
+  - speakerMode: 0
+    existingSpeakerKey: Scout
+    newSpeakerName: 
+    newSpeakerPortrait: {fileID: 0}
+    speaker: Scout
+    portrait: {fileID: -8900626737650865320, guid: 62b4779ee1eae0740bb7c0edfb7a92e4, type: 3}
     text: i saw a light post to uhmm
-  - speaker: Scout
-    portrait: {fileID: 0}
+  - speakerMode: 0
+    existingSpeakerKey: Scout
+    newSpeakerName: 
+    newSpeakerPortrait: {fileID: 0}
+    speaker: Scout
+    portrait: {fileID: -8900626737650865320, guid: 62b4779ee1eae0740bb7c0edfb7a92e4, type: 3}
     text: ...
-  - speaker: Scout
-    portrait: {fileID: 0}
+  - speakerMode: 0
+    existingSpeakerKey: Scout
+    newSpeakerName: 
+    newSpeakerPortrait: {fileID: 0}
+    speaker: Scout
+    portrait: {fileID: -8900626737650865320, guid: 62b4779ee1eae0740bb7c0edfb7a92e4, type: 3}
     text: to the north of where we are but i would first need my compus and other
       stuff to confirm the direction we should head on
-  - speaker: Detective
-    portrait: {fileID: 0}
+  - speakerMode: 0
+    existingSpeakerKey: Detective
+    newSpeakerName: 
+    newSpeakerPortrait: {fileID: 0}
+    speaker: Detective
+    portrait: {fileID: -4932052846150294038, guid: a2748aa62abe03b4fb210202b9b88b6f, type: 3}
     text: Yes but all of our items are stuck in the luggage section of our plane
       , we should look for some tool to break it open
-  - speaker: You
-    portrait: {fileID: 0}
+  - speakerMode: 0
+    existingSpeakerKey: Player
+    newSpeakerName: You
+    newSpeakerPortrait: {fileID: 0}
+    speaker: Player
+    portrait: {fileID: 8987311824362823923, guid: 082c9425b183cd84c943d287155920dc, type: 3}
     text: We should head out and look for usefull object iif we can find any

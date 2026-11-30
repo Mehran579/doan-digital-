@@ -14,6 +14,8 @@ public class TriggerTeleporter : MonoBehaviour
     public float fadeDuration = 0.5f;
 
     public float nextCameraSize;
+    [Tooltip("Maximum distance companions will spawn from the player after teleporting.")]
+    [Min(0f)] public float companionSpawnRadius = 0.75f;
     bool isTeleporting;
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -67,14 +69,6 @@ public class TriggerTeleporter : MonoBehaviour
         CompanionAgent[] companions = group != null
             ? group.Companions
             : player.GetComponentsInChildren<CompanionAgent>(true);
-        Vector3[] companionOffsets = new Vector3[companions.Length];
-        for (int i = 0; i < companions.Length; i++)
-        {
-            if (companions[i] == null)
-                continue;
-            companionOffsets[i] = companions[i].transform.position - player.position;
-        }
-
         foreach (CompanionAgent companion in companions)
             if (companion != null && companion.gameObject.activeInHierarchy)
                 companion.PrepareForTeleport();
@@ -97,11 +91,15 @@ public class TriggerTeleporter : MonoBehaviour
         }
 
         Physics2D.SyncTransforms();
+        int activeCompanionIndex = 0;
         for (int i = 0; i < companions.Length; i++)
         {
             CompanionAgent companion = companions[i];
-            if (companion != null && companion.gameObject.activeInHierarchy)
-                companion.FinishTeleportAt(player.position + companionOffsets[i]);
+            if (companion == null || !companion.gameObject.activeInHierarchy)
+                continue;
+
+            Vector3 spawnPosition = GetCompanionSpawnPosition(activeCompanionIndex++);
+            companion.FinishTeleportAt(spawnPosition);
         }
 
         NotifyFollowerGroup();
@@ -123,6 +121,35 @@ public class TriggerTeleporter : MonoBehaviour
         CompanionGroupController group = player.GetComponent<CompanionGroupController>();
         if (group != null)
             group.OnPlayerTeleported();
+    }
+
+    Vector3 GetCompanionSpawnPosition(int index)
+    {
+        // Use a tight ring so companions do not overlap each other or the player.
+        int activeCount = 0;
+        CompanionGroupController group = player.GetComponent<CompanionGroupController>();
+        CompanionAgent[] companions = group != null
+            ? group.Companions
+            : player.GetComponentsInChildren<CompanionAgent>(true);
+        foreach (CompanionAgent companion in companions)
+            if (companion != null && companion.gameObject.activeInHierarchy)
+                activeCount++;
+
+        if (activeCount == 0)
+            return player.position;
+
+        float angle = index * (Mathf.PI * 2f / activeCount);
+        float radius = Mathf.Max(0f, companionSpawnRadius);
+        Vector3 desiredPosition = player.position + new Vector3(
+            Mathf.Cos(angle) * radius,
+            Mathf.Sin(angle) * radius,
+            0f);
+
+        CompanionAgent current = index < companions.Length ? companions[index] : null;
+        if (current != null && current.TryGetValidPosition(desiredPosition, out Vector3 validPosition))
+            return validPosition;
+
+        return desiredPosition;
     }
 
     IEnumerator Fade(float start, float end)

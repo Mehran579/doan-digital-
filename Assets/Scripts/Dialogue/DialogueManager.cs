@@ -19,6 +19,9 @@ public class DialogueManager : MonoBehaviour
     public TMP_Text speakerText;
     public TMP_Text bodyText;
     public Image portraitImage;
+    Image transitionFadeImage;
+    CanvasGroup transitionFadeGroup;
+    Coroutine transitionFadeRoutine;
 
     [Header("Settings")]
     public float typeSpeed = 0.03f;
@@ -44,6 +47,25 @@ public class DialogueManager : MonoBehaviour
     bool playerWasAlreadyLocked;
 
     public bool IsActive => dialoguePanel != null && dialoguePanel.activeSelf;
+
+    public int CanvasSortingOrder
+    {
+        get
+        {
+            Canvas canvas = dialogueCanvasInstance != null ? dialogueCanvasInstance.GetComponent<Canvas>() : null;
+            return canvas != null ? canvas.sortingOrder : 0;
+        }
+    }
+
+    public void SetCanvasSortingOrder(int sortingOrder)
+    {
+        Canvas canvas = dialogueCanvasInstance != null ? dialogueCanvasInstance.GetComponent<Canvas>() : null;
+        if (canvas == null)
+            return;
+
+        canvas.overrideSorting = true;
+        canvas.sortingOrder = sortingOrder;
+    }
 
     void Reset()
     {
@@ -92,6 +114,68 @@ public class DialogueManager : MonoBehaviour
         portraitImage = FindChildComponent<Image>(panel, "Portrait");
         clickHint = FindChildComponent<Image>(panel, "Advance Hint");
         dialoguePanel.SetActive(false);
+        CreateTransitionFadeOverlay();
+    }
+
+    void CreateTransitionFadeOverlay()
+    {
+        if (dialogueCanvasInstance == null)
+            return;
+
+        GameObject overlay = new GameObject("NightTransitionFade", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(CanvasGroup));
+        RectTransform rect = overlay.GetComponent<RectTransform>();
+        rect.SetParent(dialogueCanvasInstance.transform, false);
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+
+        transitionFadeImage = overlay.GetComponent<Image>();
+        transitionFadeImage.color = Color.black;
+        transitionFadeImage.raycastTarget = false;
+        transitionFadeGroup = overlay.GetComponent<CanvasGroup>();
+        transitionFadeGroup.alpha = 1f;
+        transitionFadeGroup.blocksRaycasts = false;
+        overlay.SetActive(false);
+    }
+
+    public void FadeBlackOverlayOut(float duration, System.Action resumeGameplay, System.Action onComplete = null)
+    {
+        if (transitionFadeImage == null || transitionFadeGroup == null)
+        {
+            resumeGameplay?.Invoke();
+            onComplete?.Invoke();
+            return;
+        }
+
+        if (transitionFadeRoutine != null)
+            StopCoroutine(transitionFadeRoutine);
+
+        int previousSortingOrder = CanvasSortingOrder;
+        SetCanvasSortingOrder(32767);
+        transitionFadeGroup.alpha = 1f;
+        transitionFadeImage.gameObject.SetActive(true);
+        resumeGameplay?.Invoke();
+        transitionFadeRoutine = StartCoroutine(FadeTransitionOverlay(duration, previousSortingOrder, onComplete));
+    }
+
+    IEnumerator FadeTransitionOverlay(float duration, int previousSortingOrder, System.Action onComplete)
+    {
+        float elapsed = 0f;
+        float fadeDuration = Mathf.Max(0f, duration);
+        while (elapsed < fadeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float progress = fadeDuration <= 0f ? 1f : Mathf.Clamp01(elapsed / fadeDuration);
+            transitionFadeGroup.alpha = Mathf.Lerp(1f, 0f, Mathf.SmoothStep(0f, 1f, progress));
+            yield return null;
+        }
+
+        transitionFadeGroup.alpha = 0f;
+        transitionFadeImage.gameObject.SetActive(false);
+        SetCanvasSortingOrder(previousSortingOrder);
+        transitionFadeRoutine = null;
+        onComplete?.Invoke();
     }
 
     static T FindChildComponent<T>(Transform parent, string childName) where T : Component

@@ -30,7 +30,7 @@ public class TaskAssigner : MonoBehaviour
     };
     readonly System.Random rng = new System.Random();
     Survivor selected;
-    Resource? activeTask;   // the task card the player clicked last
+    Resource? activeTask;   // retained for compatibility with the old click-to-assign controls
     int nightsInLevel, lastShortages;
     int night = 1, level = 1;
 
@@ -145,18 +145,33 @@ public class TaskAssigner : MonoBehaviour
         return team == null || team.Any(s => s.Name == survivorName && s.Status == Status.Ready);
     }
 
+    public bool IsSurvivorReadyByIndex(int survivorIndex)
+    {
+        return team == null || (survivorIndex >= 0 && survivorIndex < team.Count && team[survivorIndex].Status == Status.Ready);
+    }
+
     // Evening starts: roll luck, open the screen
     public void BeginEvening(int night, int level)
     {
         Formulas.RollDailyLuck(team, cfg, rng, lastShortages);
         ClearAssignments();
+        if (selected != null && selected.Status != Status.Ready)
+            selected = null;
         ui.ClearMorningReport();
         ui.SetHeader(night, level);
         ui.RefreshEvening(parties, PeopleAlive(), nightsInLevel);
+        if (selected == null)
+            ui.ClearSelectedSurvivor();
+        else
+            ui.ShowSurvivor(selected, parties, nightsInLevel);
     }
 
     // Hook to the three task cards: 0 = Firewood, 1 = Water, 2 = Food
-    public void SelectTask(int task) { activeTask = (Resource)task; }
+    public void SelectTask(int task)
+    {
+        activeTask = (Resource)task;
+        ui.SetTaskSelection(activeTask.Value);
+    }
 
     // Hook to the survivor cards. With a task selected, clicking adds the survivor to it,
     // clicking again removes them. Without one, it just shows their details.
@@ -180,6 +195,41 @@ public class TaskAssigner : MonoBehaviour
     {
         selected = s;
         ui.ShowSurvivor(s, parties, nightsInLevel);
+    }
+
+    // Card clicks only inspect a survivor; assignment happens by dropping their card on a task.
+    public void SelectSurvivorForDetailsByIndex(int i)
+    {
+        if (team != null && i >= 0 && i < team.Count)
+            Select(team[i]);
+    }
+
+    public void AssignSurvivorByIndexToTask(int survivorIndex, int task)
+    {
+        if (team == null || survivorIndex < 0 || survivorIndex >= team.Count)
+            return;
+
+        Survivor survivor = team[survivorIndex];
+        if (survivor.Status != Status.Ready)
+            return;
+
+        selected = survivor;
+        activeTask = (Resource)task;
+        ui.SetTaskSelection(activeTask.Value);
+        Assign(survivor, activeTask.Value);
+    }
+
+    public void UnassignSurvivorByIndex(int survivorIndex)
+    {
+        if (team == null || survivorIndex < 0 || survivorIndex >= team.Count)
+            return;
+
+        Survivor survivor = team[survivorIndex];
+        Unassign(survivor);
+        selected = survivor;
+        activeTask = null;
+        ui.ClearTaskSelection();
+        Redraw();
     }
 
     // Hook to the task buttons: 0 = Firewood, 1 = Water, 2 = Food (UnityEvents can't pass enums)
@@ -208,7 +258,13 @@ public class TaskAssigner : MonoBehaviour
         foreach (var p in parties) p.Members.Remove(s);
     }
 
-    void ClearAssignments() { foreach (var p in parties) p.Members.Clear(); }
+    void ClearAssignments()
+    {
+        foreach (var p in parties) p.Members.Clear();
+        activeTask = null;
+        if (ui != null)
+            ui.ClearTaskSelection();
+    }
 
     void Redraw()
     {
@@ -239,11 +295,8 @@ public class TaskAssigner : MonoBehaviour
         ui.ShowMorningReport(report, night);
         foreach (Survivor lost in expiredRescues)
             ui.AddMorningReportLine(lost.Name + " was lost after you could not find them in time.");
-        ClearAssignments();
-        if (selected != null && selected.Status != Status.Ready) selected = null;
-        if (selected == null) ui.ClearSelectedSurvivor();
-        ui.RefreshEvening(parties, PeopleAlive(), nightsInLevel);
-        ui.RefreshInventory(PeopleAlive());     // stock now reflects the haul and what the night used
+        // Preserve the assignment screen as submitted. Clear it and refresh the UI
+        // when the next evening opens; inventory simulation has already been applied.
     }
 
     // Unity buttons can only pass numbers, so this takes the survivor's position in the team list
