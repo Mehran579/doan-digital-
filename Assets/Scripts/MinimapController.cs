@@ -10,6 +10,7 @@ public class MinimapController : MonoBehaviour
     [SerializeField] private float movingZoomSize = 8.5f;
     [SerializeField] private float zoomSmoothness = 3.5f;
     [SerializeField] private float movementThreshold = 0.01f;
+    [SerializeField, Min(0f)] private float movementBufferDuration = 2.5f;
 
     [Header("Minimap")]
     [SerializeField] private float minimapOrthographicSize = 24f;
@@ -22,6 +23,7 @@ public class MinimapController : MonoBehaviour
     private RenderTexture minimapTexture;
     private GameObject minimapCanvasObject;
     private Vector3 previousTargetPosition;
+    private float continuousMovementDuration;
 
     private void Awake()
     {
@@ -37,7 +39,13 @@ public class MinimapController : MonoBehaviour
             return;
 
         bool isMoving = (trackingTarget.position - previousTargetPosition).sqrMagnitude > movementThreshold * movementThreshold;
-        float targetSize = isMoving ? movingZoomSize : idleZoomSize;
+        if (isMoving)
+            continuousMovementDuration += Time.deltaTime;
+        else
+            continuousMovementDuration = 0f;
+
+        bool sustainedMovement = continuousMovementDuration >= movementBufferDuration;
+        float targetSize = sustainedMovement ? movingZoomSize : idleZoomSize;
         mainCamera.orthographicSize = Mathf.Lerp(mainCamera.orthographicSize, targetSize, Time.deltaTime * zoomSmoothness);
         previousTargetPosition = trackingTarget.position;
     }
@@ -73,7 +81,8 @@ public class MinimapController : MonoBehaviour
         minimapCanvasObject = new GameObject("Minimap Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         Canvas canvas = minimapCanvasObject.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 50;
+        // Keep the exploration minimap below regular gameplay UI, including the night assignment canvas.
+        canvas.sortingOrder = -10;
         CanvasScaler scaler = minimapCanvasObject.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
