@@ -17,6 +17,7 @@ public class Level1NightCycle : MonoBehaviour
     int criticalGameplaySequenceCount;
     bool dialogueActive;
     PlayerSurvivalHealth playerHealth;
+    Level1GameplayHUD gameplayHud;
 
     void Start()
     {
@@ -36,6 +37,14 @@ public class Level1NightCycle : MonoBehaviour
         }
         nightCanvas = assigner.gameObject;
         playerHealth = FindFirstObjectByType<PlayerSurvivalHealth>();
+        Canvas hudCanvas = HudCanvas;
+        if (hudCanvas != null)
+        {
+            gameplayHud = hudCanvas.GetComponent<Level1GameplayHUD>();
+            if (gameplayHud == null)
+                gameplayHud = hudCanvas.gameObject.AddComponent<Level1GameplayHUD>();
+            gameplayHud.Initialize(playerHealth);
+        }
         assigner.OnResumeExploration += ResumeExploration;
         DialogueManager.OnDialogueStarted += PauseNightTimerForDialogue;
         DialogueManager.OnDialogueEnded += ResumeNightTimerAfterDialogue;
@@ -85,6 +94,7 @@ public class Level1NightCycle : MonoBehaviour
             yield return null;
 
         UpdateCountdown(0f);
+        gameplayHud?.SetNightState(true);
         SetCountdownVisible(false);
         Time.timeScale = 0f;
         nightCanvas.SetActive(true);
@@ -98,6 +108,7 @@ public class Level1NightCycle : MonoBehaviour
             playerHealth.OnNightPassedCleanup();
 
         nightCanvas.SetActive(false);
+        gameplayHud?.SetNightState(false);
         Time.timeScale = 1f;
         SetCountdownVisible(true);
         StartCoroutine(ExplorationTimer());
@@ -108,8 +119,12 @@ public class Level1NightCycle : MonoBehaviour
         if (countdownText == null)
             return;
 
-        int totalSeconds = Mathf.CeilToInt(remaining);
-        countdownText.text = $"Night in {totalSeconds / 60:00}:{totalSeconds % 60:00}";
+        int totalSeconds = Mathf.Max(0, Mathf.CeilToInt(remaining));
+        string timeLabel = totalSeconds < 60
+            ? totalSeconds + "s"
+            : $"{totalSeconds / 60}m {totalSeconds % 60:00}s";
+        countdownText.text = $"NIGHT IN {timeLabel}";
+        countdownText.color = totalSeconds <= 30 ? new Color(1f, 0.72f, 0.35f, 1f) : Color.white;
     }
 
     void SetCountdownVisible(bool visible)

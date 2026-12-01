@@ -47,6 +47,7 @@ public sealed class PlayerSurvivalHealth : MonoBehaviour
     SpriteRenderer[] partySprites;
     TilemapCollider2D poisonousBushCollider;
     Image healthFill;
+    TMP_Text healthValueText;
 
     bool isGameOver;
     RectTransform healthFillRect;
@@ -56,6 +57,12 @@ public sealed class PlayerSurvivalHealth : MonoBehaviour
     public bool IsPoisoned => isPoisoned;
     public bool IsRegeneratingHealth => isRegeneratingHealth;
     public bool IsNurseTreatmentCoolingDown => nurseTreatmentCooldownRemaining > 0f;
+    public float NurseTreatmentCooldownRemaining => nurseTreatmentCooldownRemaining;
+    public float NurseTreatmentCooldownDuration => healthRegenerationDuration;
+    public float PoisonDuration => poisonDuration;
+    public float PoisonDamageInterval => poisonDamageInterval;
+    public int PoisonDamagePerTick => poisonDamage;
+    public float PoisonedSpeedMultiplier => poisonedSpeedMultiplier;
     public event Action<Transform> OnPoisoned;
     public event Action OnNightPassed;
 
@@ -282,7 +289,9 @@ public sealed class PlayerSurvivalHealth : MonoBehaviour
         if (playerMovement != null)
             playerMovement.SetMovementMultiplier(1f);
         if (hadPoison)
+        {
             Debug.Log("[PlayerSurvivalHealth] Poison wore off or was treated.", this);
+        }
     }
 
     public bool CompleteNurseTreatment()
@@ -457,26 +466,38 @@ public sealed class PlayerSurvivalHealth : MonoBehaviour
         healthFillRect.offsetMax = new Vector2(-3f, -3f);
 
         healthFill = fillObject.GetComponent<Image>();
-        healthFill.type = Image.Type.Filled;
-        healthFill.fillMethod = Image.FillMethod.Horizontal;
-        healthFill.fillOrigin = (int)Image.OriginHorizontal.Left;
+        healthFill.type = Image.Type.Simple;
         healthFill.color = new Color(0.72f, 0.18f, 0.16f, 1f);
         healthFill.raycastTarget = false;
+
+        GameObject valueObject = new("Health Value", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+        valueObject.transform.SetParent(backgroundObject.transform, false);
+        RectTransform valueRect = (RectTransform)valueObject.transform;
+        valueRect.anchorMin = Vector2.zero;
+        valueRect.anchorMax = Vector2.one;
+        valueRect.offsetMin = Vector2.zero;
+        valueRect.offsetMax = Vector2.zero;
+        healthValueText = valueObject.GetComponent<TextMeshProUGUI>();
+        healthValueText.fontSize = 14f;
+        healthValueText.fontStyle = FontStyles.Bold;
+        healthValueText.alignment = TextAlignmentOptions.Center;
+        healthValueText.color = Color.white;
+        healthValueText.raycastTarget = false;
     }
 
     void UpdateHealthBar()
     {
         float healthRatio = maxHealth > 0 ? Mathf.Clamp01((float)currentHealth / maxHealth) : 0f;
-        if (healthFill != null)
-            healthFill.fillAmount = healthRatio;
-
-        // Also resize the UI rect itself so the bar visibly shrinks even when
-        // the Image has no sprite configured for Filled rendering.
         if (healthFillRect != null)
         {
             Vector2 anchors = healthFillRect.anchorMax;
             anchors.x = healthRatio;
             healthFillRect.anchorMax = anchors;
         }
+
+        if (healthFill != null)
+            healthFill.color = healthRatio <= 0.25f ? new Color(0.92f, 0.24f, 0.18f, 1f) : NormalHealthColor;
+        if (healthValueText != null)
+            healthValueText.text = $"HEALTH  {currentHealth} / {maxHealth}";
     }
 }

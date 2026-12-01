@@ -559,6 +559,12 @@ namespace DoNotStray
 
         public void ShowAssignmentScreen()
         {
+            Canvas rootCanvas = GetComponent<Canvas>();
+            if (rootCanvas != null)
+            {
+                rootCanvas.overrideSorting = true;
+                rootCanvas.sortingOrder = NightCanvasSortingOrder;
+            }
             if (reportFadeRoutine != null)
             {
                 StopCoroutine(reportFadeRoutine);
